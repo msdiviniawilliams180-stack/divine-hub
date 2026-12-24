@@ -1,0 +1,2542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diviné · 2027 Rebranding Hub</title>
+    <meta name="theme-color" content="#3B2820">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root {
+            --bg-cream: #FBF8F3;
+            --bg-beige: #EFE7DC;
+            --bg-card: #FFFFFF;
+            --espresso: #3B2820;
+            --espresso-soft: #6B5348;
+            --gold: #C5A059;
+            --gold-dark: #9A7734;
+            --gold-light: #E8D5AE;
+            --border-warm: #E5D9C8;
+            --border-gold: rgba(197, 160, 89, 0.45);
+            --radius-md: 16px;
+            --radius-lg: 22px;
+            --radius-pill: 999px;
+            --shadow-soft: 0 10px 30px rgba(59, 40, 32, 0.06);
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            background: var(--bg-cream);
+            color: var(--espresso);
+            font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, .serif {
+            font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+        }
+
+        /* Subtle scroll hairline */
+        .scroll-hairline {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 2px;
+            width: 0%;
+            background: linear-gradient(90deg, #B58E43, #E8D5AE, #C5A059);
+            z-index: 60;
+            transition: width 0.12s linear;
+        }
+
+        /* Editorial Hero */
+        .hero-banner {
+            background:
+                radial-gradient(circle at 85% 15%, rgba(224, 194, 132, 0.18), transparent 45%),
+                linear-gradient(135deg, #241611 0%, #3B2820 55%, #553B2E 100%);
+            color: #FBF8F3;
+            border-bottom: 1px solid var(--border-gold);
+        }
+
+        /* Navigation */
+        .nav-pill {
+            padding: 8px 14px;
+            border-radius: var(--radius-pill);
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--espresso-soft);
+            background: transparent;
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: all 0.18s ease;
+            white-space: nowrap;
+        }
+        .nav-pill:hover {
+            background: var(--bg-beige);
+            color: var(--espresso);
+        }
+        .nav-pill.active {
+            background: var(--espresso);
+            color: var(--gold-light);
+            border-color: var(--border-gold);
+        }
+
+        /* Cards */
+        .luxury-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-warm);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            box-shadow: var(--shadow-soft);
+            transition: border-color 0.2s ease, transform 0.2s ease;
+        }
+        .luxury-card:hover {
+            border-color: var(--border-gold);
+        }
+        .luxury-card-beige {
+            background: var(--bg-beige);
+            border: 1px solid var(--border-warm);
+            border-radius: var(--radius-lg);
+            padding: 22px;
+            transition: border-color 0.2s ease;
+        }
+        .luxury-card-beige:hover {
+            border-color: var(--border-gold);
+        }
+
+        /* Gold hairline accents & portfolio page cards */
+        .gold-rule {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(197, 160, 89, 0.7), transparent);
+        }
+        .folio-page-card {
+            background: linear-gradient(180deg, #FFFFFF 0%, #FCF9F4 100%);
+            border: 1px solid var(--border-warm);
+            border-top: 3px solid var(--gold);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            box-shadow: var(--shadow-soft);
+        }
+        .folio-art-frame {
+            background: linear-gradient(135deg, #2B1C16 0%, #4A3328 100%);
+            border: 1px solid rgba(197, 160, 89, 0.45);
+            border-radius: 16px;
+            min-height: 170px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 18px;
+            color: #FBF8F3;
+        }
+
+        /* Buttons */
+        .btn-gold {
+            background: linear-gradient(135deg, #D4B26A, #B58E43);
+            color: #241711;
+            font-weight: 700;
+            border: none;
+            border-radius: var(--radius-pill);
+            padding: 10px 18px;
+            font-size: 13px;
+            cursor: pointer;
+            transition: transform 0.14s ease, filter 0.14s ease;
+        }
+        .btn-gold:hover { filter: brightness(1.04); }
+        .btn-gold:active { transform: scale(0.97); }
+
+        .btn-espresso {
+            background: var(--espresso);
+            color: var(--gold-light);
+            font-weight: 600;
+            border: 1px solid var(--border-gold);
+            border-radius: var(--radius-pill);
+            padding: 10px 18px;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--espresso);
+            font-weight: 600;
+            border: 1px solid var(--border-warm);
+            border-radius: var(--radius-pill);
+            padding: 8px 14px;
+            font-size: 12px;
+            cursor: pointer;
+        }
+        .btn-outline:hover { background: var(--bg-beige); }
+
+        /* Inputs */
+        .luxury-input {
+            width: 100%;
+            background: var(--bg-cream);
+            border: 1px solid var(--border-warm);
+            border-radius: 12px;
+            padding: 10px 13px;
+            font-size: 13px;
+            color: var(--espresso);
+            outline: none;
+        }
+        .luxury-input:focus {
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(197, 160, 89, 0.18);
+        }
+
+        /* Section visibility */
+        .section-panel { display: none; }
+        .section-panel.active {
+            display: block;
+            animation: fadeIn 0.24s ease;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Progress bar */
+        .progress-track {
+            width: 100%;
+            height: 10px;
+            background: var(--bg-beige);
+            border-radius: var(--radius-pill);
+            overflow: hidden;
+            border: 1px solid var(--border-warm);
+        }
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #B58E43, #E0C284);
+            border-radius: var(--radius-pill);
+            transition: width 0.3s ease;
+        }
+
+        /* Toast */
+        .toast-msg {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%) translateY(80px);
+            background: var(--espresso);
+            color: var(--gold-light);
+            border: 1px solid var(--border-gold);
+            padding: 10px 20px;
+            border-radius: var(--radius-pill);
+            font-size: 13px;
+            font-weight: 600;
+            z-index: 100;
+            opacity: 0;
+            transition: all 0.25s ease;
+            pointer-events: none;
+        }
+        .toast-msg.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* Editorial Pull Quote & Tabs */
+        .pull-quote {
+            border-left: 3px solid var(--gold);
+            padding: 6px 0 6px 18px;
+            font-family: "Cormorant Garamond", Georgia, serif;
+            font-style: italic;
+            font-size: 1.35rem;
+            line-height: 1.45;
+            color: var(--espresso);
+        }
+        .pull-quote-dark {
+            border-left: 3px solid var(--gold-light);
+            padding: 6px 0 6px 18px;
+            font-family: "Cormorant Garamond", Georgia, serif;
+            font-style: italic;
+            font-size: 1.25rem;
+            line-height: 1.45;
+            color: #FBF8F3;
+        }
+        .pillar-tab {
+            padding: 8px 16px;
+            border-radius: var(--radius-pill);
+            font-size: 13px;
+            font-weight: 600;
+            border: 1px solid var(--border-warm);
+            background: #FFFFFF;
+            color: var(--espresso-soft);
+            cursor: pointer;
+            transition: all 0.18s ease;
+        }
+        .pillar-tab.active {
+            background: var(--espresso);
+            color: var(--gold-light);
+            border-color: var(--border-gold);
+        }
+        .routine-block {
+            border-left: 3px solid var(--gold);
+            background: #FFFFFF;
+            border-top: 1px solid var(--border-warm);
+            border-right: 1px solid var(--border-warm);
+            border-bottom: 1px solid var(--border-warm);
+            border-radius: 0 18px 18px 0;
+            padding: 18px;
+            box-shadow: var(--shadow-soft);
+        }
+        .stationery-slot {
+            background: linear-gradient(180deg, #FFFFFF 0%, #FBF8F3 100%);
+            border: 1px solid var(--border-warm);
+            border-radius: 14px;
+            padding: 12px 14px;
+        }
+        .vibe-chip {
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+            border: 1px solid var(--border-warm);
+            background: #FFFFFF;
+            color: var(--espresso);
+            cursor: pointer;
+            transition: all 0.16s ease;
+        }
+        .vibe-chip.active {
+            background: linear-gradient(135deg, #D4B26A, #B58E43);
+            color: #241711;
+            border-color: transparent;
+        }
+
+        /* Emily Drawer */
+        .emily-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(34, 22, 16, 0.52);
+            backdrop-filter: blur(4px);
+            z-index: 80;
+            display: none;
+            justify-content: flex-end;
+        }
+        .emily-backdrop.open { display: flex; }
+        .emily-panel {
+            width: 100%;
+            max-width: 440px;
+            height: 100%;
+            background: var(--bg-cream);
+            border-left: 1px solid var(--border-gold);
+            display: flex;
+            flex-direction: column;
+        }
+    </style>
+</head>
+<body>
+    <div id="scroll-hairline" class="scroll-hairline" aria-hidden="true"></div>
+    <!-- Sticky Top Website Header -->
+    <header class="sticky top-0 z-40 bg-[#FBF8F3]/95 backdrop-blur border-b border-[#E5D9C8]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-4">
+            <div class="flex items-center gap-3 min-w-0">
+                <div class="w-9 h-9 rounded-full bg-[#3B2820] text-[#E8D5AE] flex items-center justify-center serif text-lg border border-[#C5A059]/50 shrink-0">D</div>
+                <div class="min-w-0">
+                    <div class="text-[10px] uppercase tracking-[0.2em] text-[#9A7734] font-bold">2027 Rebranding Hub</div>
+                    <div class="serif text-lg sm:text-xl leading-tight truncate">Diviné</div>
+                </div>
+            </div>
+
+            <nav class="hidden lg:flex items-center gap-1" aria-label="Main Navigation">
+                <button class="nav-pill active inline-flex items-center gap-1.5" data-tab="overview" onclick="switchTab('overview')">
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg>
+                    <span>Home</span>
+                </button>
+                <button class="nav-pill inline-flex items-center gap-1.5" data-tab="blueprint" onclick="switchTab('blueprint')">
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                    <span>Blueprint</span>
+                </button>
+                <button class="nav-pill inline-flex items-center gap-1.5" data-tab="goals" onclick="switchTab('goals')">
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>
+                    <span>Goals</span>
+                </button>
+                <button class="nav-pill inline-flex items-center gap-1.5" data-tab="routine" onclick="switchTab('routine')">
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                    <span>Routines</span>
+                </button>
+                <button class="nav-pill inline-flex items-center gap-1.5" data-tab="workout" onclick="switchTab('workout')">
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5v11"/><path d="M17.5 6.5v11"/><path d="M3 9.5v5"/><path d="M21 9.5v5"/><path d="M6.5 12h11"/></svg>
+                    <span>Workout</span>
+                </button>
+                <button class="nav-pill inline-flex items-center gap-1.5" data-tab="hobbies" onclick="switchTab('hobbies')">
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 7.4H22l-6 4.6 2.3 7L12 16.5 5.7 21l2.3-7L2 9.4h7.6z"/></svg>
+                    <span>Hobbies</span>
+                </button>
+                <button class="nav-pill inline-flex items-center gap-1.5" data-tab="calendar" onclick="switchTab('calendar')">
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                    <span>Calendar</span>
+                </button>
+                <button class="nav-pill inline-flex items-center gap-1.5" data-tab="vault" onclick="switchTab('vault')">
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                    <span>Quick Vault</span>
+                </button>
+            </nav>
+
+            <div class="flex items-center gap-2 shrink-0">
+                <button class="hidden sm:inline-flex btn-outline" onclick="openQuickJump()" title="Quick search (/)">Quick Jump</button>
+                <button class="btn-gold" onclick="openEmily()">Ask Emily</button>
+            </div>
+        </div>
+
+        <!-- Mobile / Tablet Horizontal Nav -->
+        <div class="lg:hidden border-t border-[#E5D9C8] bg-[#EFE7DC]/60 px-3 py-2 flex items-center gap-1.5 overflow-x-auto">
+            <button class="nav-pill active inline-flex items-center gap-1.5" data-tab="overview" onclick="switchTab('overview')">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg>
+                <span>Home</span>
+            </button>
+            <button class="nav-pill inline-flex items-center gap-1.5" data-tab="blueprint" onclick="switchTab('blueprint')">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                <span>Blueprint</span>
+            </button>
+            <button class="nav-pill inline-flex items-center gap-1.5" data-tab="goals" onclick="switchTab('goals')">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>
+                <span>Goals</span>
+            </button>
+            <button class="nav-pill inline-flex items-center gap-1.5" data-tab="routine" onclick="switchTab('routine')">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                <span>Routines</span>
+            </button>
+            <button class="nav-pill inline-flex items-center gap-1.5" data-tab="workout" onclick="switchTab('workout')">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6.5 6.5v11"/><path d="M17.5 6.5v11"/><path d="M3 9.5v5"/><path d="M21 9.5v5"/><path d="M6.5 12h11"/></svg>
+                <span>Workout</span>
+            </button>
+            <button class="nav-pill inline-flex items-center gap-1.5" data-tab="hobbies" onclick="switchTab('hobbies')">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.4 7.4H22l-6 4.6 2.3 7L12 16.5 5.7 21l2.3-7L2 9.4h7.6z"/></svg>
+                <span>Hobbies</span>
+            </button>
+            <button class="nav-pill inline-flex items-center gap-1.5" data-tab="calendar" onclick="switchTab('calendar')">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                <span>Calendar</span>
+            </button>
+            <button class="nav-pill inline-flex items-center gap-1.5" data-tab="vault" onclick="switchTab('vault')">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                <span>Quick Vault</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Editorial Hero Banner (Compact & Refined) -->
+    <section class="hero-banner">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-7 sm:py-8 grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+            <div class="lg:col-span-7 space-y-2">
+                <div class="flex items-center gap-2 text-[11px] uppercase tracking-[0.22em] text-[#E8D5AE] font-semibold">
+                    <span>2027 Rebranding Hub</span>
+                    <span class="text-[#C5A059]">·</span>
+                    <span>Divinia Martena Williams</span>
+                </div>
+                <h1 class="serif text-2xl sm:text-3xl text-[#FBF8F3] leading-snug">
+                    Diviné
+                </h1>
+                <p class="text-xs sm:text-sm text-[#E5D9C8]/90 italic">
+                    “Create an alter ego, list her habits, thoughts and actions. Do what she does; become, HER.”
+                </p>
+            </div>
+            <div class="lg:col-span-5">
+                <div class="bg-[#FBF8F3]/10 border border-[#C5A059]/50 rounded-2xl px-4 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="space-y-1 min-w-0">
+                        <div class="text-[10px] uppercase tracking-[0.18em] text-[#E8D5AE] font-semibold">Daily Affirmation</div>
+                        <p id="hero-affirmation" class="serif text-base text-[#FBF8F3] italic leading-snug"></p>
+                    </div>
+                    <div class="flex sm:flex-col items-end gap-1.5 shrink-0">
+                        <button class="btn-outline !text-[#E8D5AE] !border-[#C5A059]/50 hover:!bg-white/10 !py-1 !px-3 !text-[11px]" onclick="cycleAffirmation()">Next</button>
+                        <button class="text-[11px] text-[#E8D5AE] underline cursor-pointer" onclick="exportBackup()">Backup</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Website Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 py-8 space-y-8">
+        <!-- 1. HOME / OVERVIEW -->
+        <section id="section-overview" class="section-panel active space-y-6">
+            <!-- Alter Ego Daily Check-In Prompt -->
+            <div class="luxury-card flex flex-col gap-3 border-l-4 border-l-[#C5A059]">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="text-[10px] uppercase tracking-[0.2em] text-[#9A7734] font-bold">The Diviné Prompt · Daily Check-In</span>
+                    <button class="text-[11px] text-[#6B5348] underline cursor-pointer" onclick="cycleAlterEgoPrompt()">New Prompt</button>
+                </div>
+                <h2 id="alter-ego-prompt-text" class="serif text-2xl text-[#3B2820]">How would Diviné handle today?</h2>
+                <div class="flex flex-col sm:flex-row gap-2">
+                    <input type="text" id="alter-ego-answer" class="luxury-input flex-1" placeholder="Write your answer for today..." onkeydown="if(event.key==='Enter')saveAlterEgoEntry()">
+                    <button class="btn-gold shrink-0" onclick="saveAlterEgoEntry()">Save Check-In</button>
+                </div>
+                <div id="alter-ego-log" class="space-y-2 pt-1"></div>
+            </div>
+
+            <!-- KPI Strip -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="luxury-card">
+                    <div class="text-xs uppercase tracking-wider text-[#9A7734] font-semibold">TikTok Followers</div>
+                    <div class="flex items-baseline justify-between mt-2">
+                        <span id="ov-followers" class="serif text-3xl">5,595</span>
+                        <span class="text-xs text-[#6B5348]">Goal: 20,000</span>
+                    </div>
+                    <div class="progress-track mt-3">
+                        <div id="ov-follower-bar" class="progress-fill" style="width:28%"></div>
+                    </div>
+                </div>
+
+                <div class="luxury-card">
+                    <div class="text-xs uppercase tracking-wider text-[#9A7734] font-semibold">Quarterly Baseline</div>
+                    <div class="serif text-3xl mt-2">$1,100 <span class="text-sm font-sans text-[#6B5348]">/ qtr</span></div>
+                    <div class="text-xs text-[#6B5348] mt-1">$100 Shop + $1,000 Wigs</div>
+                </div>
+
+                <div class="luxury-card">
+                    <div class="text-xs uppercase tracking-wider text-[#9A7734] font-semibold">End-of-Year Target</div>
+                    <div class="serif text-3xl mt-2">$15,000 <span class="text-sm font-sans text-[#6B5348]">USD</span></div>
+                    <div class="text-xs text-[#6B5348] mt-1">$3,000 Shop + $12,000 Wigs</div>
+                </div>
+
+                <div class="luxury-card">
+                    <div class="text-xs uppercase tracking-wider text-[#9A7734] font-semibold">Today's Routine</div>
+                    <div class="flex items-baseline justify-between mt-2">
+                        <span id="ov-habits-count" class="serif text-3xl">0 / 0</span>
+                        <button class="text-xs text-[#9A7734] font-semibold underline cursor-pointer" onclick="switchTab('routine')">Open</button>
+                    </div>
+                    <div class="text-xs text-[#6B5348] mt-1">9:00 PM wind-down active</div>
+                </div>
+            </div>
+
+            <!-- Reminders + Quick Vault -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <div class="luxury-card lg:col-span-2 space-y-4">
+                    <div class="flex items-center justify-between flex-wrap gap-2">
+                        <div>
+                            <div class="text-xs uppercase tracking-widest text-[#9A7734] font-semibold">Upcoming Reminders</div>
+                            <h2 class="serif text-2xl">Birthdays &amp; Key Dates</h2>
+                        </div>
+                        <button class="btn-outline" onclick="switchTab('calendar')">Manage Calendar</button>
+                    </div>
+                    <div id="ov-reminders" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+                </div>
+
+                <div class="luxury-card-beige space-y-4">
+                    <div class="text-xs uppercase tracking-widest text-[#9A7734] font-semibold">Quick Vault</div>
+                    <h2 class="serif text-2xl">Pinned Links &amp; Files</h2>
+                    <div id="ov-vault-preview" class="space-y-2.5"></div>
+                    <button class="btn-espresso w-full" onclick="switchTab('vault')">Open Full Vault</button>
+                </div>
+            </div>
+
+            <!-- Daily Check-In: Three Things I'm Grateful For Today -->
+            <div class="luxury-card space-y-4">
+                <div class="flex items-center justify-between flex-wrap gap-2">
+                    <div>
+                        <div class="text-xs uppercase tracking-widest text-[#9A7734] font-semibold">Daily Check-In</div>
+                        <h2 class="serif text-2xl">What are three things you are grateful for today?</h2>
+                    </div>
+                    <span class="text-xs text-[#6B5348]">Synced with Routines</span>
+                </div>
+                <div id="ov-gratitude-slots" class="grid grid-cols-1 md:grid-cols-3 gap-3"></div>
+                <div class="flex justify-end">
+                    <button class="btn-gold" onclick="saveGratitudeEntry()">Save Today's Gratitudes</button>
+                </div>
+                <div id="gratitude-history" class="space-y-2 pt-1"></div>
+            </div>
+
+            <!-- Curated Reading & Media Shelf + Vibe Switcher -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <div class="luxury-card lg:col-span-7 flex flex-col sm:flex-row gap-5 items-stretch">
+                    <div class="w-full sm:w-32 shrink-0 rounded-2xl bg-gradient-to-br from-[#2B1C16] to-[#4A3328] border border-[#C5A059]/50 overflow-hidden flex items-center justify-center relative min-h-[150px]">
+                        <img id="reading-cover-img" src="" alt="Book cover" class="hidden w-full h-full object-cover">
+                        <div id="reading-cover-placeholder" class="text-center p-3">
+                            <div class="serif text-xs uppercase tracking-[0.2em] text-[#E8D5AE]">Reading</div>
+                            <div class="serif text-2xl text-[#FBF8F3] mt-1">48</div>
+                            <div class="text-[10px] text-[#E5D9C8]/80">Laws of Power</div>
+                        </div>
+                        <label class="absolute bottom-2 inset-x-2 text-center bg-black/55 text-[#E8D5AE] text-[10px] font-semibold py-1 rounded-full cursor-pointer">
+                            Cover
+                            <input type="file" accept="image/*" class="hidden" onchange="uploadReadingCover(event)">
+                        </label>
+                    </div>
+                    <div class="flex-1 space-y-2.5 min-w-0">
+                        <div class="text-[10px] uppercase tracking-[0.2em] text-[#9A7734] font-bold">Currently Reading Shelf</div>
+                        <input type="text" id="reading-title" class="luxury-input font-semibold serif text-lg !py-1.5" onchange="updateReading('title', this.value)">
+                        <div class="flex items-center gap-3">
+                            <input type="range" id="reading-progress" min="0" max="100" class="flex-1 accent-[#C5A059]" oninput="updateReading('progress', this.value)">
+                            <span id="reading-progress-label" class="text-xs font-bold text-[#9A7734] w-10 text-right">0%</span>
+                        </div>
+                        <div class="space-y-2">
+                            <label class="text-[11px] font-semibold text-[#6B5348] block">What stood out / Favorite Quote from This Chapter</label>
+                            <div class="flex flex-col sm:flex-row gap-2">
+                                <textarea id="reading-quote" rows="2" class="luxury-input text-xs italic flex-1" placeholder="Write a quote or takeaway that stood out..."></textarea>
+                                <button class="btn-gold shrink-0 self-end sm:self-stretch" onclick="saveReadingQuote()">Save Quote</button>
+                            </div>
+                        </div>
+                        <div id="reading-quotes-log" class="space-y-2 pt-1 max-h-40 overflow-y-auto"></div>
+                    </div>
+                </div>
+
+                <div class="luxury-card-beige lg:col-span-5 flex flex-col justify-between space-y-4">
+                    <div class="space-y-2">
+                        <div class="text-[10px] uppercase tracking-[0.2em] text-[#9A7734] font-bold">Soundscape · Vibe Switcher</div>
+                        <h3 class="serif text-2xl">Set the Mood</h3>
+                        <p class="text-xs text-[#6B5348]">Instant minimalist audio tones built right into your dashboard (no external links required), plus quick-launch links.</p>
+                        <div class="flex flex-wrap gap-2 pt-2">
+                            <button class="vibe-chip" data-vibe="brown" onclick="toggleSoundscape('brown')">Brown Noise</button>
+                            <button class="vibe-chip" data-vibe="lofi" onclick="toggleSoundscape('lofi')">Lo-Fi Hum</button>
+                            <button class="vibe-chip" data-vibe="rain" onclick="toggleSoundscape('rain')">Soft Rain</button>
+                            <button class="vibe-chip" data-vibe="off" onclick="stopSoundscape()">Stop</button>
+                        </div>
+                    </div>
+                    <div class="pt-3 border-t border-[#E5D9C8] flex items-center justify-between text-xs">
+                        <span id="vibe-status" class="text-[#6B5348] font-medium">Audio: Silent</span>
+                        <div class="flex gap-3 font-semibold text-[#9A7734]">
+                            <a href="https://open.spotify.com/search/soft%20r%26b" target="_blank" rel="noopener" class="underline">Soft R&amp;B</a>
+                            <a href="https://www.youtube.com/results?search_query=lofi+beats+to+study" target="_blank" rel="noopener" class="underline">Lo-Fi Beats</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. BLUEPRINT (Magazine Spreads, Identity Card, Pillars, Before & Becoming, Visual Anchors, Full 16 Pages) -->
+        <section id="section-blueprint" class="section-panel space-y-6">
+            <!-- Cover Header -->
+            <div class="rounded-[24px] overflow-hidden border border-[#C5A059]/60 shadow-xl bg-gradient-to-br from-[#241611] via-[#3B2820] to-[#553B2E] text-[#FBF8F3] p-7 sm:p-10">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                    <div class="lg:col-span-8 space-y-3">
+                        <div class="text-[11px] uppercase tracking-[0.26em] text-[#E8D5AE] font-semibold">Volume I: The Architecture of Becoming</div>
+                        <h2 class="serif text-3xl sm:text-5xl leading-tight">2027 Rebranding Portfolio</h2>
+                        <div class="pull-quote-dark mt-3">
+                            “The change starts now; no one is coming to save you.”
+                        </div>
+                    </div>
+                    <div class="lg:col-span-4 text-xs text-[#E5D9C8]/90 space-y-2 border-t lg:border-t-0 lg:border-l border-[#C5A059]/35 pt-4 lg:pt-0 lg:pl-6">
+                        <div><strong class="text-[#E8D5AE]">Subject:</strong> Divinia Martena Williams</div>
+                        <div><strong class="text-[#E8D5AE]">Alter Ego:</strong> Diviné</div>
+                        <div><strong class="text-[#E8D5AE]">Institution:</strong> The Mico University College</div>
+                        <div><strong class="text-[#E8D5AE]">Edition:</strong> Complete 16-Page Blueprint</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive Diviné Identity Card -->
+            <div class="luxury-card space-y-4">
+                <div class="flex items-center justify-between flex-wrap gap-2">
+                    <div>
+                        <div class="text-xs uppercase tracking-widest text-[#9A7734] font-semibold">Alter Ego Profile</div>
+                        <h3 class="serif text-3xl">The Diviné Identity Card</h3>
+                    </div>
+                    <span class="text-xs px-3 py-1 rounded-full bg-[#EFE7DC] text-[#9A7734] font-semibold">Clean Girl · Baddie · Old Money</span>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-1">
+                    <div class="luxury-card-beige space-y-2">
+                        <div class="text-[11px] uppercase tracking-wider text-[#9A7734] font-bold">Voice &amp; Demeanor</div>
+                        <p class="text-sm text-[#3B2820]">Soft, stern, composed, articulate, unbothered, and intentional. No yelling, no filler words, no expletives. Fluent Standard English with poise and discernment.</p>
+                    </div>
+                    <div class="luxury-card-beige space-y-2">
+                        <div class="text-[11px] uppercase tracking-wider text-[#9A7734] font-bold">Signature Standards</div>
+                        <ul class="list-disc pl-4 text-sm text-[#3B2820] space-y-1">
+                            <li>Always well put together: hair, lashes, brows, nails, shoes &amp; jewelry.</li>
+                            <li>Conservative in public; protects excitement and personal life in private.</li>
+                            <li>Walks away from chaos, disrespect, and low-standard environments.</li>
+                        </ul>
+                    </div>
+                    <div class="luxury-card-beige space-y-2">
+                        <div class="text-[11px] uppercase tracking-wider text-[#9A7734] font-bold">Daily Posture</div>
+                        <p class="text-sm text-[#3B2820]">Enters rooms calmly, listens before speaking, protects her 9:00 PM wind-down, and lets discipline, timing, and results speak softly.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive Pillar Tabs: Body, Mind, Creativity -->
+            <div class="luxury-card space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                        <div class="text-xs uppercase tracking-widest text-[#9A7734] font-semibold">Interactive Lookbook</div>
+                        <h3 class="serif text-2xl">The Three Pillars</h3>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button class="pillar-tab active" data-pillar="body" onclick="switchPillar('body')">Body</button>
+                        <button class="pillar-tab" data-pillar="mind" onclick="switchPillar('mind')">Mind</button>
+                        <button class="pillar-tab" data-pillar="creativity" onclick="switchPillar('creativity')">Creativity</button>
+                    </div>
+                </div>
+                <div id="pillar-content" class="p-5 rounded-2xl bg-[#FBF8F3] border border-[#E5D9C8]"></div>
+            </div>
+
+            <!-- Before & Becoming Contrast Block -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="rounded-2xl bg-[#EFE7DC] border border-[#E5D9C8] p-6 space-y-3">
+                    <div class="text-[11px] uppercase tracking-[0.2em] text-[#6B5348] font-bold">2026 · Leaving Behind</div>
+                    <h3 class="serif text-2xl text-[#3B2820]">Old Habits &amp; Hesitation</h3>
+                    <ul class="list-disc pl-5 text-sm text-[#6B5348] space-y-1.5">
+                        <li>Shrinking to fit small environments or waiting for permission.</li>
+                        <li>Inconsistent posting, impulsive spending, and scattered notes.</li>
+                        <li>Over-explaining, rushing mornings, and skipping evening rest.</li>
+                    </ul>
+                </div>
+                <div class="rounded-2xl bg-gradient-to-br from-[#2B1C16] to-[#3B2820] border border-[#C5A059]/60 p-6 space-y-3 text-[#FBF8F3]">
+                    <div class="text-[11px] uppercase tracking-[0.2em] text-[#E8D5AE] font-bold">2027 · Stepping Into</div>
+                    <h3 class="serif text-2xl text-[#E8D5AE]">Diviné · Soft-Life Standards</h3>
+                    <ul class="list-disc pl-5 text-sm text-[#FBF8F3]/90 space-y-1.5">
+                        <li>Quiet discipline, consistent execution, and Sunday gym commitment.</li>
+                        <li>Thriving wig &amp; bundles brand, 20K followers, and $15,000 USD arc.</li>
+                        <li>Grounded motherhood, Mico excellence, and a sacred 9:00 PM wind-down.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Visual Anchors (Canva Slides Gallery) -->
+            <div class="luxury-card space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                        <div class="text-xs uppercase tracking-widest text-[#9A7734] font-semibold">Visual Anchors</div>
+                        <h3 class="serif text-2xl">Framed Canva Portfolio Slides</h3>
+                        <p class="text-xs text-[#6B5348]">Upload up to 4 of your favorite Canva slide images to display inside thin gold frames.</p>
+                    </div>
+                    <label class="btn-gold cursor-pointer">
+                        Upload Slide Image
+                        <input type="file" accept="image/*" class="hidden" onchange="uploadBlueprintSlide(event)">
+                    </label>
+                </div>
+                <div id="blueprint-slides-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+            </div>
+
+            <!-- Full 16-Page Reader -->
+            <div class="luxury-card space-y-5">
+                <div class="flex flex-wrap items-end justify-between gap-4">
+                    <div>
+                        <div class="text-xs uppercase tracking-widest text-[#9A7734] font-semibold">Complete Text · 16 Pages</div>
+                        <h2 class="serif text-3xl">Portfolio Pages (Word-for-Word Structure)</h2>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button id="folio-mode-single" class="btn-espresso !py-1.5 !px-3.5 !text-xs" onclick="setPortfolioMode('single')">Page by Page</button>
+                        <button id="folio-mode-all" class="btn-outline !py-1.5 !px-3.5 !text-xs" onclick="setPortfolioMode('all')">All 16 Pages</button>
+                    </div>
+                </div>
+                <div class="gold-rule"></div>
+                <div id="folio-page-pills" class="flex items-center gap-1.5 overflow-x-auto pb-1"></div>
+                <div id="folio-viewer" class="space-y-5"></div>
+            </div>
+        </section>
+
+        <!-- 3. QUARTERLY GOALS (Season Totals, Chapters, Editable Tiers, Proof of Execution) -->
+        <section id="section-goals" class="section-panel space-y-6">
+            <!-- Season Totals Strip -->
+            <div class="luxury-card space-y-4 border-t-4 border-t-[#C5A059]">
+                <div class="flex flex-wrap items-center justify-between gap-4">
+                    <div>
+                        <div class="text-xs uppercase tracking-widest text-[#9A7734] font-semibold">Season Totals · 2027 Arc</div>
+                        <h2 class="serif text-3xl">Follower &amp; Revenue Pace</h2>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button id="rev-toggle-qtr" class="btn-espresso !py-1.5 !px-3 !text-xs" onclick="setRevenueMode('quarterly')">Quarterly View</button>
+                        <button id="rev-toggle-mo" class="btn-outline !py-1.5 !px-3 !text-xs" onclick="setRevenueMode('monthly')">Monthly Run-Rate</button>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
+                    <div class="space-y-1.5">
+                        <div class="flex items-center justify-between text-xs font-semibold">
+                            <span>Follower Arc</span>
+                            <span id="goals-follower-arc" class="text-[#9A7734]">5,595 → 20,000</span>
+                        </div>
+                        <div class="progress-track"><div id="goals-follower-bar" class="progress-fill" style="width:28%"></div></div>
+                        <div class="flex items-center gap-2 pt-1">
+                            <label class="text-[11px] text-[#6B5348]" for="follower-input">Update:</label>
+                            <input type="number" id="follower-input" class="luxury-input !w-28 !py-1" onchange="updateFollowers(this.value)">
+                        </div>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-[#FBF8F3] border border-[#E5D9C8] text-center">
+                        <div class="text-[10px] uppercase tracking-widest text-[#9A7734] font-bold">Total Planned Pace</div>
+                        <div id="goals-rev-summary" class="serif text-2xl mt-1">$4,400 / yr</div>
+                        <div class="text-[11px] text-[#6B5348]">Building to $3,000 Shop + $12,000 Wigs</div>
+                    </div>
+                    <div class="text-xs italic text-[#9A7734] font-medium md:text-right">
+                        “Reinvest first, protect tax reserves, keep the standard.”
+                    </div>
+                </div>
+            </div>
+
+            <!-- Four Quarterly Chapters -->
+            <div id="quarters-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4"></div>
+
+            <!-- Major Goals (Pedestal Cards) -->
+            <div class="luxury-card space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <div class="text-xs uppercase tracking-widest text-[#9A7734] font-semibold">Vault Tier</div>
+                        <h3 class="serif text-3xl">Major Goals</h3>
+                    </div>
+                    <span class="text-xs text-[#6B5348]">Editable checklist &amp; target tracker</span>
+                </div>
+                <div id="major-goals-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-2 pt-2 border-t border-[#E5D9C8]">
+                    <input type="text" id="new-major-title" class="luxury-input md:col-span-2" placeholder="New major goal title...">
+                    <input type="text" id="new-major-why" class="luxury-input" placeholder="Why it matters...">
+                    <button class="btn-gold" onclick="addMajorGoal()">Add Major Goal</button>
+                </div>
+            </div>
+
+            <!-- Minor Goals (Compact Check-Rail with Filter Chips) -->
+            <div class="luxury-card space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                        <div class="text-xs uppercase tracking-widest text-[#9A7734] font-semibold">Execution Rail</div>
+                        <h3 class="serif text-3xl">Minor Goals</h3>
+                    </div>
+                    <div id="minor-filter-chips" class="flex flex-wrap gap-1.5"></div>
+                </div>
+                <div id="minor-goals-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-2 pt-2 border-t border-[#E5D9C8]">
+                    <input type="text" id="new-minor-text" class="luxury-input md:col-span-2" placeholder="Add a minor goal...">
+                    <select id="new-minor-lane" class="luxury-input">
+                        <option value="Content">Content</option>
+                        <option value="Brand">Brand</option>
+                        <option value="Personal">Personal</option>
+                        <option value="Admin">Admin</option>
+                    </select>
+                    <button class="btn-gold" onclick="addMinorGoal()">Add Minor Goal</button>
+                </div>
+            </div>
+
+            <!-- Proof of Execution Strip -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <div class="luxury-card-beige lg:col-span-5 space-y-2 border-l-4 border-l-[#C5A059]">
+                    <div class="text-[10px] uppercase tracking-[0.2em] text-[#9A7734] font-bold">Next Milestone</div>
+                    <h3 class="serif text-2xl">Closing This Week</h3>
+                    <input type="text" id="next-milestone-input" class="luxury-input !bg-white" onchange="saveNextMilestone(this.value)">
+                </div>
+                <div class="luxury-card lg:col-span-7 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <div class="text-[10px] uppercase tracking-[0.2em] text-[#9A7734] font-bold">Wins &amp; Receipts Log</div>
+                            <h3 class="serif text-2xl">Proof of Execution</h3>
+                        </div>
+                    </div>
+                    <div class="flex flex-col sm:flex-row gap-2">
+                        <input type="text" id="win-input" class="luxury-input" placeholder="Log a win (e.g., First payout, shoot done, 6k followers)...">
+                        <button class="btn-gold shrink-0" onclick="addWin()">Log Win</button>
+                    </div>
+                    <div id="wins-log" class="space-y-2 max-h-48 overflow-y-auto"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. ROUTINES (Day-Type, Window Filter, Routine Cards, Create Routine, Gratitude Strip) -->
+        <section id="section-routine" class="section-panel space-y-6">
+            <div class="luxury-card space-y-5">
+                <div class="flex flex-wrap items-center justify-between gap-4">
+                    <div>
+                        <div class="text-xs uppercase tracking-widest text-[#9A7734] font-semibold">Daily Architecture</div>
+                        <h2 class="serif text-3xl">Diviné's Routines</h2>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button class="btn-outline" onclick="toggleCreateRoutine()">+ New Routine Block</button>
+                        <button class="btn-outline" onclick="resetCurrentWindow()">Reset Window</button>
+                    </div>
+                </div>
+
+                <!-- Two Independent Controls: Day-Type & Window Filter -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 p-4 rounded-2xl bg-[#FBF8F3] border border-[#E5D9C8]">
+                    <div class="space-y-2">
+                        <div class="text-[11px] uppercase tracking-wider text-[#9A7734] font-bold">Day-Type Mode</div>
+                        <div class="flex gap-2">
+                            <button id="day-mode-school" class="pillar-tab active" onclick="setDayType('school')">School Days</button>
+                            <button id="day-mode-nonschool" class="pillar-tab" onclick="setDayType('nonschool')">Non-School Days</button>
+                        </div>
+                    </div>
+                    <div class="space-y-2">
+                        <div class="text-[11px] uppercase tracking-wider text-[#9A7734] font-bold">Window Filter</div>
+                        <div class="flex flex-wrap gap-1.5">
+                            <button class="pillar-tab active" data-win="all" onclick="setRoutineWindow('all')">All</button>
+                            <button class="pillar-tab" data-win="morning" onclick="setRoutineWindow('morning')">Morning</button>
+                            <button class="pillar-tab" data-win="evening" onclick="setRoutineWindow('evening')">Evening</button>
+                            <button class="pillar-tab" data-win="night" onclick="setRoutineWindow('night')">Night</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Create Routine Drawer -->
+                <div id="create-routine-drawer" class="hidden p-4 rounded-2xl bg-[#EFE7DC] border border-[#C5A059]/50 space-y-3">
+                    <div class="text-xs font-bold uppercase tracking-wider text-[#9A7734]">Create Routine Block</div>
+                    <div class="grid grid-cols-1 sm:grid-cols-4 gap-2">
+                        <select id="cr-daytype" class="luxury-input !bg-white">
+                            <option value="school">School Days</option>
+                            <option value="nonschool">Non-School Days</option>
+                        </select>
+                        <select id="cr-window" class="luxury-input !bg-white">
+                            <option value="morning">Morning</option>
+                            <option value="evening">Evening</option>
+                            <option value="night">Night</option>
+                        </select>
+                        <input type="text" id="cr-block" class="luxury-input !bg-white" placeholder="Block name (e.g., Gym Morning)">
+                        <input type="text" id="cr-step" class="luxury-input !bg-white" placeholder="First step action...">
+                    </div>
+                    <div class="flex gap-2 justify-end">
+                        <button class="btn-outline" onclick="toggleCreateRoutine()">Cancel</button>
+                        <button class="btn-gold" onclick="createRoutineBlock()">Save Block</button>
+                    </div>
+                </div>
+
+                <!-- Active Routine Cards -->
+                <div id="routine-cards-container" class="space-y-4"></div>
+
+                <!-- Quick Step Bar -->
+                <div class="grid grid-cols-1 md:grid-cols-5 gap-2 pt-3 border-t border-[#E5D9C8]">
+                    <input type="text" id="qs-time" class="luxury-input" placeholder="Time (e.g., 6:00 AM)">
+                    <input type="text" id="qs-block" class="luxury-input" placeholder="Block (e.g., Launch)">
+                    <input type="text" id="qs-action" class="luxury-input md:col-span-2" placeholder="Step action...">
+                    <button class="btn-gold" onclick="addQuickStep()">Add Step</button>
+                </div>
+            </div>
+
+            <!-- Gratitude & Sanctuary Strip -->
+            <div class="luxury-card-beige space-y-3">
+                <div class="text-xs uppercase tracking-widest text-[#9A7734] font-semibold">Today's Gratitudes</div>
+                <div id="routine-gratitude-slots" class="grid grid-cols-1 md:grid-cols-3 gap-3"></div>
+            </div>
+        </section>
+
+        <!-- 5. WORKOUT HUB (Title Banner, Attached Sunday PDF Routine, Mon-Sat Yoga, Workout Log) -->
+        <section id="section-workout" class="section-panel space-y-6">
+            <!-- Editorial Title Banner -->
+            <div class="rounded-[24px] overflow-hidden border border-[#C5A059]/60 shadow-xl bg-gradient-to-br from-[#241611] via-[#3B2820] to-[#5E4234] text-[#FBF8F3] p-7 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                <div class="lg:col-span-8 space-y-2">
+                    <div class="text-[11px] uppercase tracking-[0.24em] text-[#E8D5AE] font-semibold">Strength, Grace &amp; Posture</div>
+                    <h2 class="serif text-3xl sm:text-5xl">Sunday Work Out</h2>
+                    <p class="text-sm text-[#E5D9C8]/90">Good to be back. Full Sunday gym routine + Monday–Saturday 10–20 minute yoga stretches.</p>
+                </div>
+                <div class="lg:col-span-4 rounded-2xl bg-[#FBF8F3]/10 border border-[#C5A059]/40 p-4 text-center space-y-1">
+                    <svg class="w-10 h-10 mx-auto text-[#E8D5AE]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6.5 6.5v11"/><path d="M17.5 6.5v11"/><path d="M3 9.5v5"/><path d="M21 9.5v5"/><path d="M6.5 12h11"/></svg>
+                    <div class="serif text-xl text-[#E8D5AE]">15 Min Warm Up</div>
+                    <div class="text-xs text-[#E5D9C8]/80">4 Sets × 10 Reps · Core Finisher</div>
+                </div>
+            </div>
+
+            <!-- Sunday PDF Routine Cards -->
+            <div class="luxury-card space-y-4">
+                <div class="text-xs uppercase tracking-widest text-[#9A7734] font-semibold">Weekly Sunday Split</div>
+                <h3 class="serif text-2xl">Full Gym Routine</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <div class="luxury-card-beige space-y-1.5 border-l-4 border-l-[#C5A059]">
+                        <div class="text-[11px] font-bold uppercase text-[#9A7734]">Warm Up · 15 Minutes</div>
+                        <h4 class="serif text-xl">Stationary Bicycle &amp; Inclined Treadmill</h4>
+                        <p class="text-xs text-[#6B5348]">Raise your heart rate smoothly and wake up your glutes and hips before lifting.</p>
+                    </div>
+                    <div class="luxury-card-beige space-y-1.5">
+                        <div class="text-[11px] font-bold uppercase text-[#9A7734]">10 Reps · 4 Sets</div>
+                        <h4 class="serif text-xl">High Foot Leg Press</h4>
+                        <p class="text-xs text-[#6B5348]">Place feet high and wide on the sled platform. Press through your heels to shift work straight into your glutes and hamstrings.</p>
+                    </div>
+                    <div class="luxury-card-beige space-y-1.5">
+                        <div class="text-[11px] font-bold uppercase text-[#9A7734]">10 Reps · 4 Sets</div>
+                        <h4 class="serif text-xl">Weighted Goblet Squat</h4>
+                        <p class="text-xs text-[#6B5348]">Hold a heavy weight tight to your chest, drop into a deep squat, and drive through your heels squeezing glutes hard at the top.</p>
+                    </div>
+                    <div class="luxury-card-beige space-y-1.5">
+                        <div class="text-[11px] font-bold uppercase text-[#9A7734]">10 Reps · 4 Sets</div>
+                        <h4 class="serif text-xl">Floor Dumbbell Chest Press</h4>
+                        <p class="text-xs text-[#6B5348]">Lie flat with knees bent. Press weights straight up from chest level, squeezing at the top to build foundational lift.</p>
+                    </div>
+                    <div class="luxury-card-beige space-y-1.5">
+                        <div class="text-[11px] font-bold uppercase text-[#9A7734]">10 Reps · 4 Sets</div>
+                        <h4 class="serif text-xl">Rowing Machine</h4>
+                        <p class="text-xs text-[#6B5348]">Sit tall, drive back with legs first, then pull handle to chest. Strengthens posture muscles to pull your chest up and elongate your torso.</p>
+                    </div>
+                    <div class="luxury-card-beige space-y-1.5">
+                        <div class="text-[11px] font-bold uppercase text-[#9A7734]">Core Finisher</div>
+                        <h4 class="serif text-xl">Russian Ball Twists &amp; Plank Tap Out (45s)</h4>
+                        <p class="text-xs text-[#6B5348]">10 reps | 4 sets of twists for obliques, plus 45-second forearm plank tap-outs to pull the deep core inward like a corset.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Monday - Saturday Yoga Stretch Checklist -->
+            <div class="luxury-card space-y-4">
+                <div class="flex items-center justify-between flex-wrap gap-2">
+                    <div>
+                        <div class="text-xs uppercase tracking-widest text-[#9A7734] font-semibold">Weekday Mobility</div>
+                        <h3 class="serif text-2xl">10–20 Min Yoga Stretches (Mon–Sat)</h3>
+                    </div>
+                    <button class="btn-outline" onclick="resetYogaWeek()">Reset Week</button>
+                </div>
+                <div id="yoga-checklist" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3"></div>
+            </div>
+
+            <!-- Workout Log -->
+            <div class="luxury-card space-y-4">
+                <div class="text-xs uppercase tracking-widest text-[#9A7734] font-semibold">Progress Tracker</div>
+                <h3 class="serif text-2xl">Log Your Workouts</h3>
+                <div class="flex flex-col sm:flex-row gap-2">
+                    <input type="text" id="workout-note-input" class="luxury-input" placeholder="Log a workout (e.g., Sunday Gym — High foot leg press 140lb + 45s plank)...">
+                    <button class="btn-gold shrink-0" onclick="addWorkoutLog()">Log Session</button>
+                </div>
+                <div id="workout-logs" class="space-y-2"></div>
+            </div>
+        </section>
+
+        <!-- 6. HOBBIES & PLACES -->
+        <section id="section-hobbies" class="section-panel space-y-6">
+            <div class="luxury-card space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <div class="text-xs uppercase tracking-widest text-[#9A7734] font-semibold">Joy, Craft &amp; Soft Life</div>
+                        <h2 class="serif text-3xl">Hobbies &amp; Outings Journal</h2>
+                        <p class="text-sm text-[#6B5348]">Log sessions, favorite Kingston outings, and upload photos from your crafts and experiences.</p>
+                    </div>
+                </div>
+
+                <!-- Hobby Filter Pills -->
+                <div id="hobby-pills" class="flex flex-wrap gap-2"></div>
+
+                <!-- Prompt Inspiration Card -->
+                <div class="luxury-card-beige flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-l-4 border-l-[#C5A059]">
+                    <div>
+                        <div class="text-[10px] uppercase tracking-[0.2em] text-[#9A7734] font-bold">Journal Prompt</div>
+                        <p id="hobby-prompt-text" class="serif text-lg italic text-[#3B2820]"></p>
+                    </div>
+                    <button class="btn-outline shrink-0" onclick="cycleHobbyPrompt()">Next Prompt</button>
+                </div>
+
+                <!-- Log Entry Form -->
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-2 pt-2">
+                    <select id="hobby-category" class="luxury-input md:col-span-3">
+                        <option value="Journaling">Journaling</option>
+                        <option value="Working Out">Working Out</option>
+                        <option value="Reading Aloud">Reading Aloud</option>
+                        <option value="Candles & Bead Jewelry">Candles &amp; Bead Jewelry</option>
+                        <option value="Hair & Makeup">Hair &amp; Makeup</option>
+                        <option value="Places & Outings">Places &amp; Outings</option>
+                    </select>
+                    <input type="text" id="hobby-title" class="luxury-input md:col-span-3" placeholder="Title or place (e.g., AC Hotel, New Candle)">
+                    <input type="text" id="hobby-note" class="luxury-input md:col-span-4" placeholder="Write about it...">
+                    <label class="btn-outline flex items-center justify-center md:col-span-2 cursor-pointer">
+                        <span id="hobby-file-label">Add Photo</span>
+                        <input type="file" id="hobby-photo-input" accept="image/*" class="hidden" onchange="previewHobbyFileName(event)">
+                    </label>
+                </div>
+                <button class="btn-gold" onclick="addHobbyEntry()">Save Entry</button>
+
+                <div id="hobbies-list" class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2"></div>
+            </div>
+        </section>
+
+        <!-- 7. CALENDAR & SCHEDULE -->
+        <section id="section-calendar" class="section-panel space-y-6">
+            <div class="luxury-card space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                        <div class="text-xs uppercase tracking-widest text-[#9A7734] font-semibold">Key Dates &amp; Reminders</div>
+                        <h2 class="serif text-3xl">Calendar &amp; Day Planner</h2>
+                        <p class="text-sm text-[#6B5348]">Edit any birthday or school date, flag invalid calendar dates (like November 31), and schedule your daily blocks.</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-2">
+                    <input type="text" id="event-title" class="luxury-input md:col-span-2" placeholder="Event title (e.g., My Birthday, Mico Orientation)">
+                    <input type="text" id="event-date" class="luxury-input" placeholder="e.g., August 29 or 2027-08-29">
+                    <button class="btn-gold" onclick="addCalendarEvent()">Add Date</button>
+                </div>
+
+                <div id="calendar-events-list" class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-2"></div>
+            </div>
+        </section>
+
+        <!-- 8. QUICK VAULT (Clickable Links + File Uploads) -->
+        <section id="section-vault" class="section-panel space-y-6">
+            <div class="luxury-card space-y-4">
+                <div class="text-xs uppercase tracking-widest text-[#9A7734] font-semibold">Pinned Resources</div>
+                <h2 class="serif text-3xl">Quick Vault</h2>
+                <p class="text-sm text-[#6B5348]">Save clickable website links (they automatically open in a new tab) or upload files/images right into your browser vault.</p>
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-2">
+                    <input type="text" id="vault-title" class="luxury-input md:col-span-3" placeholder="Title (e.g., Canva Portfolio)">
+                    <input type="text" id="vault-url" class="luxury-input md:col-span-5" placeholder="Link (https://...) or note">
+                    <label class="btn-outline flex items-center justify-center md:col-span-2 cursor-pointer">
+                        <span id="vault-file-label">Upload File</span>
+                        <input type="file" id="vault-file-input" class="hidden" onchange="previewVaultFileName(event)">
+                    </label>
+                    <button class="btn-gold md:col-span-2" onclick="addVaultItem()">Save</button>
+                </div>
+                <div id="vault-list" class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-2"></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Website Footer -->
+    <footer class="max-w-7xl mx-auto px-4 sm:px-6 pb-12">
+        <div class="luxury-card-beige flex flex-wrap items-center justify-between gap-4">
+            <div>
+                <div class="serif text-lg">Diviné · 2027 Rebranding Hub</div>
+                <div class="text-xs text-[#6B5348]">Saved locally in your browser · Private Blueprint Edition</div>
+            </div>
+            <div class="flex flex-wrap gap-3 text-xs font-semibold text-[#9A7734]">
+                <button class="underline cursor-pointer" onclick="switchTab('overview')">Sanctuary</button>
+                <button class="underline cursor-pointer" onclick="switchTab('goals')">Goals</button>
+                <button class="underline cursor-pointer" onclick="switchTab('calendar')">Calendar</button>
+                <button class="underline cursor-pointer" onclick="openEmily()">Ask Emily</button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Emily AI Drawer -->
+    <div id="emily-backdrop" class="emily-backdrop" onclick="if(event.target===this)closeEmily()">
+        <div class="emily-panel">
+            <div class="p-4 border-b border-[#E5D9C8] bg-[#EFE7DC] flex items-center justify-between gap-2">
+                <div>
+                    <div class="text-[10px] uppercase tracking-[0.2em] text-[#9A7734] font-bold">Gemini Concierge Assistant</div>
+                    <div class="serif text-xl">Emily</div>
+                </div>
+                <div class="flex items-center gap-1.5">
+                    <button class="btn-outline !py-1 !px-2.5 !text-[11px]" onclick="toggleEmilySettings()">API Key</button>
+                    <button class="btn-outline !py-1 !px-2.5 !text-[11px]" onclick="closeEmily()">Close</button>
+                </div>
+            </div>
+
+            <div id="emily-settings" class="hidden px-4 py-3 bg-white border-b border-[#E5D9C8] space-y-2">
+                <label class="block text-[11px] font-semibold text-[#6B5348]" for="gemini-key-input">
+                    Gemini API Key (saved locally for real conversations; optional)
+                </label>
+                <div class="flex gap-2">
+                    <input type="password" id="gemini-key-input" class="luxury-input !py-1.5 text-xs" placeholder="AIza..." onchange="saveGeminiKey(this.value)">
+                    <button class="btn-outline !text-[11px] shrink-0" onclick="toggleEmilySettings()">Done</button>
+                </div>
+            </div>
+
+            <div class="px-4 pt-3 flex flex-wrap gap-1.5">
+                <button class="btn-outline !text-[11px] !py-1" onclick="askEmilyPrompt('What are my next upcoming birthdays?')">Next Birthdays</button>
+                <button class="btn-outline !text-[11px] !py-1" onclick="askEmilyPrompt('How are my quarterly goals tracking?')">Goals Check</button>
+                <button class="btn-outline !text-[11px] !py-1" onclick="askEmilyPrompt('Give me a 9 PM wind-down & leveling-up check-in')">Level Up</button>
+            </div>
+            <div id="emily-messages" class="flex-1 overflow-y-auto p-4 space-y-3 text-sm"></div>
+            <div class="p-3 border-t border-[#E5D9C8] bg-white flex gap-2">
+                <input type="text" id="emily-input" class="luxury-input" placeholder="Talk to Emily about your portfolio, dates, or leveling up..." onkeydown="if(event.key==='Enter')sendEmilyMessage()">
+                <button id="emily-send-btn" class="btn-gold shrink-0" onclick="sendEmilyMessage()">Send</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Jump Command Palette -->
+    <div id="quick-jump-backdrop" class="fixed inset-0 z-90 bg-[#221610]/55 backdrop-blur-xs hidden items-start justify-center pt-20 px-4" onclick="if(event.target===this)closeQuickJump()">
+        <div class="w-full max-w-lg bg-[#FBF8F3] border border-[#C5A059]/60 rounded-2xl shadow-2xl overflow-hidden">
+            <div class="p-3 border-b border-[#E5D9C8] flex items-center gap-2">
+                <input type="text" id="quick-jump-input" class="luxury-input !bg-white" placeholder="Jump to Sanctuary, Goals, Calendar, Vault, or search dates..." oninput="renderQuickJump()">
+                <button class="btn-outline shrink-0" onclick="closeQuickJump()">Esc</button>
+            </div>
+            <div id="quick-jump-results" class="max-h-72 overflow-y-auto p-2 space-y-1"></div>
+        </div>
+    </div>
+
+    <div id="toast" class="toast-msg" role="status" aria-live="polite"></div>
+
+    <script>
+        const STORAGE_KEY = "divine_2027_hub_v5";
+        const GEMINI_KEY_STORAGE = "divine_gemini_api_key";
+
+        const ALTER_EGO_PROMPTS = [
+            "How would Diviné handle today?",
+            "What is one boundary I am holding today?",
+            "Where can I choose quiet elegance over rushing?",
+            "What single move today brings 2027 closer?"
+        ];
+
+        const HOBBY_PROMPTS = [
+            "Which outing this week made you feel most like Diviné?",
+            "What scent, color, or bead pattern is inspiring your next creation?",
+            "Which chapter or passage did you read aloud today, and how did your voice feel?",
+            "What hairstyle or makeup detail made you feel effortlessly put together?"
+        ];
+
+        const PILLARS_DATA = {
+            body: {
+                title: "Body — Gym Vision, Aesthetic & Wellness",
+                quote: "Always well put together: hair, lashes, brows, nails, shoes, and jewelry from head to toe.",
+                points: [
+                    "Weekly Sunday gym routine (High foot leg press, goblet squat, chest press, rowing, core) + Mon–Sat 10–20 min yoga stretches.",
+                    "Colors and patterns that flatter her complexion with quiet authority.",
+                    "Sacred 9:00 PM wind-down: shower, cozy nightwear, skin cream, chocolate tea, melatonin."
+                ]
+            },
+            mind: {
+                title: "Mind — Reading Aloud, Journaling & Study",
+                quote: "Soft, stern voice balancing depth and poise—no yelling, no filler words, no expletives.",
+                points: [
+                    "Reading aloud commitment (including The 48 Laws of Power) to sharpen cadence, clarity, and vocal control.",
+                    "Daily journaling, Bible study, prayer, and consistent Spanish practice.",
+                    "Excellence as an English Language & Literature Educator at The Mico University College."
+                ]
+            },
+            creativity: {
+                title: "Creativity — Brand Building & Craft",
+                quote: "Filters every choice through long-term elevation rather than impulse.",
+                points: [
+                    "Building the wig & bundles brand and scaling TikTok content toward 20,000 followers.",
+                    "Scented candle making, beaded jewelry design, hairstyles & makeup trends.",
+                    "Intentional left-hand writing practice and visual storytelling."
+                ]
+            }
+        };
+
+        const PORTFOLIO_PAGES = [
+            { page: 1, title: "Cover — 2027 Rebranding Portfolio", tag: "Passport Edition", body: "“The change starts now; no one is coming to save you.” Marry · Passport · 2027 Rebranding Portfolio." },
+            { page: 2, title: "Table of Contents", tag: "Index", body: "Introduction (3) · My Story (4) · Who Is She? (5) · Aesthetic (6–7) · Voice (8) · Demeanor (9) · Daytime (10) · Evenings (11) · Hobbies (12) · Spaces (13) · Mindset (14) · Goals (15–16)." },
+            { page: 3, title: "Introduction", tag: "Alter Ego Guide", body: "This portfolio was created as a private space to express myself, tracing who I am right now and who I am stepping into. “Create an alter ego, list her habits, thoughts and actions. Do what she does; become, HER.”" },
+            { page: 4, title: "My Story", tag: "Origins", body: "Divinia Martena Williams — 23-year-old mom of one and out-of-cycle student at The Mico University College. Refusing to limit life to a small house in Morant Bay, St. Thomas; stepping into effortless luxury without compromising spirit or standards." },
+            { page: 5, title: "Who Is She?", tag: "Diviné", body: "Confident, flamboyant, luxurious, organized, spiritually inclined, and jovial. Admirably poised, respected by all, moving through galas and high-class circles with grace and charm." },
+            { page: 6, title: "Aesthetic — Standards", tag: "Clean Girl · Baddie · Old Money", body: "Always well put together: hair, lashes, brows, nails, shoes, and jewelry from head to toe. Colors and patterns that flatter her complexion with quiet authority." },
+            { page: 7, title: "Aesthetic — Moodboard", tag: "Editorial Identity", body: "Combines Clean Girl, Baddie, and Old Money aesthetics. Soft-spoken yet bold, intelligent, and well-rounded." },
+            { page: 8, title: "Voice", tag: "Educator & Vocalist", body: "Soft, stern voice balancing depth and poise—no yelling, no filler words, no expletives. Fluent Standard English as an English Language & Literature Educator, knowing when to use Jamaican Creole; hydrated, crisp singing voice." },
+            { page: 9, title: "Demeanor", tag: "Grace & Discretion", body: "Knows when to loosen up and when to tighten down. Conservative in public, keeping excitement private and protecting her standards." },
+            { page: 10, title: "Daytime", tag: "Mico & Motherhood", body: "Weekdays: early Mico prep, classes, dinner, caring for her son, class recap. Saturdays: errands, son, cleaning, high-end lounges, rest. Sundays: morning gym + recovery." },
+            { page: 11, title: "Evenings", tag: "9:00 PM Wind-Down", body: "Relax, assist son with homework, tidy bedroom, shower, cozy nightwear, recap/prep school. Before bed: skin cream, chocolate tea, melatonin, journal, Bible, prayer (9:00 PM bedtime)." },
+            { page: 12, title: "Hobbies", tag: "Craft & Mind", body: "Scented candles, beaded jewelry, hairstyles & makeup trends, reading aloud, journaling, and weekly gym training." },
+            { page: 13, title: "Spaces", tag: "Kingston Sanctuary", body: "AC Hotel, ROK Hotel, The 100, Devon House, Bob Marley Museum, and The Art Gallery—invite-only and high-class energy." },
+            { page: 14, title: "Mindset", tag: "Intentional Elevation", body: "Filters every choice through long-term elevation rather than impulse. Lets discipline, timing, and results speak softly." },
+            { page: 15, title: "Minor Goals", tag: "2027 Milestones", body: "Learn to drive properly, US visa expiring in 2036, consistent social media posting, school readiness, and brainstorming wig operations." },
+            { page: 16, title: "Major Goals", tag: "Vision Vault", body: "2019 Nissan Juke (black/beige, push-start), 2-bed house (#1122) with office & game room, Montauk NY trip ($50,000+ USD combined), 20K TikTok & wig/bundles empire." }
+        ];
+
+        const AFFIRMATIONS = [
+            "Quiet discipline compounds into effortless luxury.",
+            "I move with grace, clarity, and standards that protect my peace.",
+            "Every quarter builds toward $3,000 Shop and $12,000 Wig influencing.",
+            "I honor my son, my studies at Mico, and my 9:00 PM wind-down."
+        ];
+
+        const DEFAULT_STATE = {
+            followers: 5595,
+            followerGoal: 20000,
+            affirmationIdx: 0,
+            alterEgoPromptIdx: 0,
+            alterEgoAnswer: "",
+            alterEgoLog: [],
+            gratitudes: ["", "", ""],
+            gratitudeLog: [],
+            reading: {
+                title: "The 48 Laws of Power",
+                progress: 18,
+                quote: "",
+                coverDataUrl: "",
+                quotesLog: []
+            },
+            blueprintSlides: [],
+            quarters: [
+                { q: "Q1 · Foundation", shop: 100, wigs: 1000, social: "5,595 → 8,500", focus: "Consistency & base setup" },
+                { q: "Q2 · Momentum", shop: 100, wigs: 1000, social: "8,500 → 12,000", focus: "Content & vendor refinement" },
+                { q: "Q3 · Scale", shop: 100, wigs: 1000, social: "12,000 → 16,000", focus: "Authority & seasonal launch" },
+                { q: "Q4 · Crown", shop: 100, wigs: 1000, social: "16,000 → 20,000", focus: "Scale toward $3k/$12k targets" }
+            ],
+            majorGoals: [
+                { id: 1, title: "2019 Nissan Juke (Black / Beige, Push-Start)", why: "Independent, effortless mobility for Mico & motherhood", progress: "In Progress", done: false },
+                { id: 2, title: "2-Bed, 1-Bath House (#1122)", why: "Office, game room, and white picket fence sanctuary", progress: "Planning", done: false },
+                { id: 3, title: "Montauk, NY Trip ($50,000+ USD Combined)", why: "Soft-life milestone with partner", progress: "2027 Vision", done: false },
+                { id: 4, title: "20K TikTok & Wig/Bundles Brand", why: "Long-term financial freedom & creative ownership", progress: "5,595 / 20,000", done: false }
+            ],
+            minorGoals: [
+                { id: 1, text: "Learn to drive properly (parental practice or driving school)", lane: "Personal", done: false },
+                { id: 2, text: "Receive new US visa expiring in 2036", lane: "Admin", done: false },
+                { id: 3, text: "Post consistently on social media", lane: "Content", done: false },
+                { id: 4, text: "Brainstorm quality wigs and business operations", lane: "Brand", done: false }
+            ],
+            nextMilestone: "Complete Q1 content batch & finalize Sunday gym rhythm",
+            wins: [
+                { date: "Dec 2026", text: "Launched Diviné 2027 Rebranding Hub" }
+            ],
+            habits: [
+                { text: "Morning hydration & Mico prep", done: false },
+                { text: "Post / engage on TikTok", done: false },
+                { text: "Help son with homework & recap classes", done: false },
+                { text: "9:00 PM wind-down: cream, chocolate tea, journal, Bible & prayer", done: false }
+            ],
+            routineWindows: {
+                school: { morning: "5:30 AM – 7:30 AM", evening: "5:00 PM – 7:30 PM", night: "7:30 PM – 9:00 PM" },
+                nonschool: { morning: "8:00 AM – 10:00 AM", evening: "5:30 PM – 8:00 PM", night: "8:00 PM – 9:30 PM" }
+            },
+            routines: {
+                school: {
+                    morning: [
+                        { id: 101, time: "5:30 AM", block: "Launch", action: "Morning hydration & Mico prep", done: false },
+                        { id: 102, time: "6:15 AM", block: "Launch", action: "Hair, skincare & polished outfit", done: false }
+                    ],
+                    evening: [
+                        { id: 103, time: "5:30 PM", block: "Reset", action: "Dinner & help son with homework", done: false },
+                        { id: 104, time: "6:45 PM", block: "Reset", action: "Post / engage on TikTok", done: false }
+                    ],
+                    night: [
+                        { id: 105, time: "8:00 PM", block: "Wind-Down", action: "9:00 PM wind-down: cream, chocolate tea, journal, Bible & prayer", done: false }
+                    ]
+                },
+                nonschool: {
+                    morning: [
+                        { id: 201, time: "8:00 AM", block: "Slow Launch", action: "Hydrate, stretch & enjoy a calm breakfast", done: false }
+                    ],
+                    evening: [
+                        { id: 202, time: "5:30 PM", block: "Reset", action: "Tidy room & prep outfits for the week", done: false }
+                    ],
+                    night: [
+                        { id: 203, time: "8:30 PM", block: "Wind-Down", action: "Journal, Bible, prayer & sleep", done: false }
+                    ]
+                }
+            },
+            yogaDays: { Mon: false, Tue: false, Wed: false, Thu: false, Fri: false, Sat: false },
+            workouts: [
+                { date: "Sunday", note: "Morning gym session + incline walk + stretch" }
+            ],
+            hobbyPromptIdx: 0,
+            hobbyEntries: [
+                { id: 1, category: "Places & Outings", title: "AC Hotel Kingston", note: "Target high-class sanctuary space for calm meetings & content.", date: "2026", photoDataUrl: "" }
+            ],
+            events: [
+                { id: 1, title: "My Birthday (Divinia)", dateLabel: "August 29", month: 8, day: 29, valid: true },
+                { id: 2, title: "Sister Ajee's Birthday", dateLabel: "June 27", month: 6, day: 27, valid: true },
+                { id: 3, title: "Mom's Birthday", dateLabel: "December 29", month: 12, day: 29, valid: true },
+                { id: 4, title: "Partner Shaneil's Birthday", dateLabel: "August 1", month: 8, day: 1, valid: true },
+                { id: 5, title: "Son's Birthday", dateLabel: "October 4", month: 10, day: 4, valid: true },
+                { id: 6, title: "Son Back to School", dateLabel: "January 4", month: 1, day: 4, valid: true },
+                { id: 7, title: "My Back to School (Mico)", dateLabel: "January 18", month: 1, day: 18, valid: true },
+                { id: 8, title: "Father's Birthday (Check date)", dateLabel: "November 31", month: 11, day: 31, valid: false }
+            ],
+            vault: [
+                { title: "Divinia's Official Blueprint PDF", note: "16-page 2027 Rebranding Portfolio", url: "", fileDataUrl: "", fileName: "" },
+                { title: "Wig & Bundles Vendor List", note: "Add vendor links directly here", url: "", fileDataUrl: "", fileName: "" }
+            ],
+            emilyHistory: [
+                { role: "emily", text: "Welcome back, Diviné. I have all 16 pages of your 2027 Rebranding Portfolio, your quarterly baselines, Sunday workout, and calendar ready. Ask me anything—or add a Gemini API key under 'API Key' for live AI conversations." }
+            ]
+        };
+
+        let state = loadState();
+        let portfolioMode = "single";
+        let activePortfolioPage = 1;
+        let activePillar = "body";
+        let revenueMode = "quarterly";
+        let minorFilter = "All";
+        let currentDayType = "school";
+        let currentRoutineWindow = "all";
+        let activeHobbyFilter = "All";
+        let emilyBusy = false;
+        let audioCtx = null;
+        let activeSoundNode = null;
+
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return structuredClone(DEFAULT_STATE);
+                const parsed = JSON.parse(raw);
+                const merged = { ...structuredClone(DEFAULT_STATE), ...parsed };
+                // One-time migration: map legacy flat habits into school morning if routines missing
+                if (!parsed.routines && Array.isArray(parsed.habits) && parsed.habits.length) {
+                    merged.routines.school.morning = parsed.habits.map((h, idx) => ({
+                        id: 500 + idx,
+                        time: "6:00 AM",
+                        block: "Migrated",
+                        action: h.text,
+                        done: !!h.done
+                    }));
+                }
+                return merged;
+            } catch (err) {
+                return structuredClone(DEFAULT_STATE);
+            }
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            } catch (err) {
+                showToast("Could not save to browser storage.");
+            }
+        }
+
+        function showToast(msg) {
+            const el = document.getElementById("toast");
+            el.textContent = msg;
+            el.classList.add("show");
+            clearTimeout(showToast._t);
+            showToast._t = setTimeout(() => el.classList.remove("show"), 2400);
+        }
+
+        function escapeHtml(str) {
+            return String(str ?? "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;");
+        }
+
+        function switchTab(tab) {
+            document.querySelectorAll(".section-panel").forEach(p => p.classList.remove("active"));
+            const panel = document.getElementById("section-" + tab);
+            if (panel) panel.classList.add("active");
+
+            document.querySelectorAll(".nav-pill").forEach(btn => {
+                btn.classList.toggle("active", btn.dataset.tab === tab);
+            });
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function cycleAffirmation() {
+            state.affirmationIdx = (state.affirmationIdx + 1) % AFFIRMATIONS.length;
+            saveState();
+            renderOverview();
+        }
+
+        function cycleAlterEgoPrompt() {
+            state.alterEgoPromptIdx = (state.alterEgoPromptIdx + 1) % ALTER_EGO_PROMPTS.length;
+            saveState();
+            renderOverview();
+        }
+
+        function saveAlterEgoAnswer(val) {
+            state.alterEgoAnswer = val;
+            saveState();
+        }
+
+        function saveAlterEgoEntry() {
+            const input = document.getElementById("alter-ego-answer");
+            const answer = (input.value || "").trim();
+            if (!answer) {
+                showToast("Write your answer first.");
+                return;
+            }
+            if (!Array.isArray(state.alterEgoLog)) state.alterEgoLog = [];
+            const prompt = ALTER_EGO_PROMPTS[state.alterEgoPromptIdx % ALTER_EGO_PROMPTS.length];
+            state.alterEgoLog.unshift({
+                id: Date.now(),
+                date: new Date().toLocaleDateString("en-US", { month: "short", day: "numeric" }),
+                prompt,
+                answer
+            });
+            state.alterEgoAnswer = "";
+            input.value = "";
+            saveState();
+            renderAlterEgoLog();
+            showToast("Check-in saved.");
+        }
+
+        function removeAlterEgoEntry(i) {
+            state.alterEgoLog.splice(i, 1);
+            saveState();
+            renderAlterEgoLog();
+        }
+
+        function renderAlterEgoLog() {
+            const box = document.getElementById("alter-ego-log");
+            if (!box) return;
+            const list = Array.isArray(state.alterEgoLog) ? state.alterEgoLog : [];
+            box.innerHTML = list.slice(0, 4).map((item, i) => `
+                <div class="p-3 rounded-xl bg-[#FBF8F3] border border-[#E5D9C8] flex items-start justify-between gap-3">
+                    <div class="min-w-0 space-y-0.5">
+                        <div class="text-[10px] uppercase tracking-wider font-bold text-[#9A7734]">${escapeHtml(item.date)} · ${escapeHtml(item.prompt)}</div>
+                        <div class="text-sm text-[#3B2820]">${escapeHtml(item.answer)}</div>
+                    </div>
+                    <button class="text-[11px] text-[#6B5348] underline shrink-0" onclick="removeAlterEgoEntry(${i})">Delete</button>
+                </div>
+            `).join("");
+        }
+
+        function updateGratitude(idx, val) {
+            state.gratitudes[idx] = val;
+            saveState();
+        }
+
+        function saveGratitudeEntry() {
+            const items = (state.gratitudes || []).map(x => String(x || "").trim()).filter(Boolean);
+            if (!items.length) {
+                showToast("Type at least one gratitude first.");
+                return;
+            }
+            if (!Array.isArray(state.gratitudeLog)) state.gratitudeLog = [];
+            state.gratitudeLog.unshift({
+                id: Date.now(),
+                date: new Date().toLocaleDateString("en-US", { month: "short", day: "numeric" }),
+                items
+            });
+            state.gratitudes = ["", "", ""];
+            saveState();
+            renderGratitudes();
+            showToast("Gratitudes saved.");
+        }
+
+        function removeGratitudeEntry(i) {
+            state.gratitudeLog.splice(i, 1);
+            saveState();
+            renderGratitudes();
+        }
+
+        function renderGratitudes() {
+            const html = [0, 1, 2].map(i => `
+                <div class="stationery-slot flex items-center gap-3">
+                    <span class="serif text-lg font-bold text-[#C5A059]">0${i + 1}</span>
+                    <input type="text" class="w-full bg-transparent text-sm text-[#3B2820] outline-none" value="${escapeHtml(state.gratitudes[i] || "")}" placeholder="I am grateful for..." oninput="updateGratitude(${i}, this.value)">
+                </div>
+            `).join("");
+            const ov = document.getElementById("ov-gratitude-slots");
+            const rt = document.getElementById("routine-gratitude-slots");
+            if (ov) ov.innerHTML = html;
+            if (rt) rt.innerHTML = html;
+
+            const hist = document.getElementById("gratitude-history");
+            if (hist) {
+                const list = Array.isArray(state.gratitudeLog) ? state.gratitudeLog : [];
+                hist.innerHTML = list.slice(0, 4).map((g, i) => `
+                    <div class="p-3 rounded-xl bg-[#FBF8F3] border border-[#E5D9C8] flex items-start justify-between gap-3">
+                        <div class="space-y-1 text-xs text-[#3B2820]">
+                            <div class="text-[10px] uppercase tracking-wider font-bold text-[#9A7734]">${escapeHtml(g.date)} · Saved Gratitudes</div>
+                            <ul class="list-disc pl-4 space-y-0.5">${(g.items || []).map(t => `<li>${escapeHtml(t)}</li>`).join("")}</ul>
+                        </div>
+                        <button class="text-[11px] text-[#6B5348] underline shrink-0" onclick="removeGratitudeEntry(${i})">Delete</button>
+                    </div>
+                `).join("");
+            }
+        }
+
+        function updateReading(field, val) {
+            state.reading[field] = field === "progress" ? (Number(val) || 0) : val;
+            saveState();
+            if (field === "progress") {
+                document.getElementById("reading-progress-label").textContent = (state.reading.progress || 0) + "%";
+            }
+        }
+
+        function saveReadingQuote() {
+            const input = document.getElementById("reading-quote");
+            const text = (input.value || "").trim();
+            if (!text) {
+                showToast("Write a quote or note first.");
+                return;
+            }
+            if (!Array.isArray(state.reading.quotesLog)) state.reading.quotesLog = [];
+            state.reading.quotesLog.unshift({
+                id: Date.now(),
+                date: new Date().toLocaleDateString("en-US", { month: "short", day: "numeric" }),
+                book: state.reading.title || "The 48 Laws of Power",
+                text
+            });
+            state.reading.quote = "";
+            input.value = "";
+            saveState();
+            renderReadingShelf();
+            showToast("Quote saved.");
+        }
+
+        function removeReadingQuote(i) {
+            state.reading.quotesLog.splice(i, 1);
+            saveState();
+            renderReadingShelf();
+        }
+
+        function uploadReadingCover(event) {
+            const file = event.target.files?.[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = () => {
+                state.reading.coverDataUrl = reader.result;
+                saveState();
+                renderReadingShelf();
+                showToast("Book cover updated.");
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function renderReadingShelf() {
+            document.getElementById("reading-title").value = state.reading.title || "";
+            document.getElementById("reading-progress").value = state.reading.progress || 0;
+            document.getElementById("reading-progress-label").textContent = (state.reading.progress || 0) + "%";
+            document.getElementById("reading-quote").value = state.reading.quote || "";
+            const img = document.getElementById("reading-cover-img");
+            const ph = document.getElementById("reading-cover-placeholder");
+            if (state.reading.coverDataUrl) {
+                img.src = state.reading.coverDataUrl;
+                img.classList.remove("hidden");
+                ph.classList.add("hidden");
+            } else {
+                img.classList.add("hidden");
+                ph.classList.remove("hidden");
+            }
+            const qBox = document.getElementById("reading-quotes-log");
+            if (qBox) {
+                const list = Array.isArray(state.reading.quotesLog) ? state.reading.quotesLog : [];
+                qBox.innerHTML = list.map((q, i) => `
+                    <div class="p-2.5 rounded-xl bg-[#FBF8F3] border border-[#E5D9C8] flex items-start justify-between gap-2 text-xs">
+                        <div>
+                            <div class="text-[10px] font-bold text-[#9A7734]">${escapeHtml(q.date)} · ${escapeHtml(q.book)}</div>
+                            <div class="italic text-[#3B2820] mt-0.5">“${escapeHtml(q.text)}”</div>
+                        </div>
+                        <button class="text-[11px] text-[#6B5348] underline shrink-0" onclick="removeReadingQuote(${i})">Delete</button>
+                    </div>
+                `).join("");
+            }
+        }
+
+        /* Soundscape / Vibe Switcher (Web Audio API) */
+        function stopSoundscape() {
+            if (activeSoundNode) {
+                try { activeSoundNode.stop(); } catch (e) {}
+                activeSoundNode = null;
+            }
+            document.querySelectorAll(".vibe-chip").forEach(b => b.classList.remove("active"));
+            const st = document.getElementById("vibe-status");
+            if (st) st.textContent = "Audio: Silent";
+        }
+
+        function toggleSoundscape(type) {
+            stopSoundscape();
+            try {
+                if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                const bufferSize = audioCtx.sampleRate * 2;
+                const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+                const data = buffer.getChannelData(0);
+                let lastOut = 0.0;
+                for (let i = 0; i < bufferSize; i++) {
+                    const white = Math.random() * 2 - 1;
+                    if (type === "brown") {
+                        data[i] = (lastOut + 0.02 * white) / 1.02;
+                        lastOut = data[i];
+                        data[i] *= 0.8;
+                    } else if (type === "lofi") {
+                        data[i] = (Math.sin(i / 320) * 0.08) + ((lastOut + 0.015 * white) / 1.015) * 0.35;
+                        lastOut = data[i];
+                    } else {
+                        data[i] = white * 0.09;
+                    }
+                }
+                const source = audioCtx.createBufferSource();
+                source.buffer = buffer;
+                source.loop = true;
+                const gain = audioCtx.createGain();
+                gain.gain.value = 0.25;
+                source.connect(gain);
+                gain.connect(audioCtx.destination);
+                source.start();
+                activeSoundNode = source;
+                document.querySelectorAll(".vibe-chip").forEach(b => b.classList.toggle("active", b.dataset.vibe === type));
+                document.getElementById("vibe-status").textContent = "Playing: " + (type === "brown" ? "Brown Noise" : type === "lofi" ? "Lo-Fi Hum" : "Soft Rain");
+            } catch (e) {
+                showToast("Tap once to enable audio.");
+            }
+        }
+        function renderOverview() {
+            document.getElementById("hero-affirmation").textContent = "“" + AFFIRMATIONS[state.affirmationIdx % AFFIRMATIONS.length] + "”";
+            document.getElementById("alter-ego-prompt-text").textContent = ALTER_EGO_PROMPTS[state.alterEgoPromptIdx % ALTER_EGO_PROMPTS.length];
+            document.getElementById("alter-ego-answer").value = state.alterEgoAnswer || "";
+
+            document.getElementById("ov-followers").textContent = Number(state.followers).toLocaleString();
+            const pct = Math.min(100, Math.round((state.followers / state.followerGoal) * 100));
+            document.getElementById("ov-follower-bar").style.width = pct + "%";
+            const fi = document.getElementById("follower-input");
+            if (fi) fi.value = state.followers;
+
+            const allToday = [
+                ...(state.routines.school.morning || []),
+                ...(state.routines.school.evening || []),
+                ...(state.routines.school.night || [])
+            ];
+            const done = allToday.filter(h => h.done).length;
+            document.getElementById("ov-habits-count").textContent = `${done} / ${allToday.length}`;
+
+            const upcoming = [...state.events]
+                .filter(e => e.valid)
+                .map(e => ({ ...e, days: daysUntilNext(e.month, e.day) }))
+                .sort((a, b) => a.days - b.days)
+                .slice(0, 4);
+
+            document.getElementById("ov-reminders").innerHTML = upcoming.map(e => `
+                <div class="p-3.5 rounded-xl bg-[#FBF8F3] border border-[#E5D9C8] flex items-center justify-between gap-2">
+                    <div>
+                        <div class="font-semibold text-sm">${escapeHtml(e.title)}</div>
+                        <div class="text-xs text-[#6B5348]">${escapeHtml(e.dateLabel)}</div>
+                    </div>
+                    <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-[#EFE7DC] text-[#9A7734]">${e.days === 0 ? "Today" : e.days + "d"}</span>
+                </div>
+            `).join("");
+
+            document.getElementById("ov-vault-preview").innerHTML = state.vault.slice(0, 3).map(v => {
+                const href = safeLink(v.url);
+                return `
+                    <div class="p-3 rounded-xl bg-white border border-[#E5D9C8] flex items-center justify-between gap-2">
+                        <div class="min-w-0">
+                            <div class="text-sm font-semibold truncate">${escapeHtml(v.title)}</div>
+                            <div class="text-xs text-[#6B5348] truncate">${escapeHtml(v.fileName || v.note || v.url)}</div>
+                        </div>
+                        ${href ? `<a href="${href}" target="_blank" rel="noopener" class="text-[11px] font-bold text-[#9A7734] underline shrink-0">Open</a>` : ""}
+                    </div>
+                `;
+            }).join("");
+
+            renderGratitudes();
+            renderReadingShelf();
+            renderAlterEgoLog();
+        }
+
+        function setRevenueMode(mode) {
+            revenueMode = mode;
+            document.getElementById("rev-toggle-qtr").className = mode === "quarterly" ? "btn-espresso !py-1.5 !px-3 !text-xs" : "btn-outline !py-1.5 !px-3 !text-xs";
+            document.getElementById("rev-toggle-mo").className = mode === "monthly" ? "btn-espresso !py-1.5 !px-3 !text-xs" : "btn-outline !py-1.5 !px-3 !text-xs";
+            renderGoals();
+        }
+
+        function renderGoals() {
+            const pct = Math.min(100, Math.round((state.followers / state.followerGoal) * 100));
+            document.getElementById("goals-follower-arc").textContent = `${Number(state.followers).toLocaleString()} → ${Number(state.followerGoal).toLocaleString()}`;
+            document.getElementById("goals-follower-bar").style.width = pct + "%";
+
+            const annualTotal = state.quarters.reduce((sum, q) => sum + Number(q.shop || 0) + Number(q.wigs || 0), 0);
+            document.getElementById("goals-rev-summary").textContent = revenueMode === "monthly"
+                ? `$${Math.round(annualTotal / 12).toLocaleString()} / mo`
+                : `$${annualTotal.toLocaleString()} / yr`;
+
+            const grid = document.getElementById("quarters-grid");
+            grid.innerHTML = state.quarters.map((q, idx) => {
+                const qTotal = Number(q.shop || 0) + Number(q.wigs || 0);
+                const displayTotal = revenueMode === "monthly" ? Math.round(qTotal / 3) : qTotal;
+                return `
+                    <div class="luxury-card-beige space-y-3 border-t-4 border-t-[#C5A059]">
+                        <div class="flex items-center justify-between">
+                            <span class="serif text-xl">${escapeHtml(q.q)}</span>
+                            <span class="text-xs font-bold text-[#9A7734]">$${displayTotal.toLocaleString()}${revenueMode === "monthly" ? "/mo" : ""}</span>
+                        </div>
+                        <div class="border-t border-[#E5D9C8] pt-2">
+                            <div class="text-[10px] uppercase tracking-wider text-[#6B5348] font-bold">Social / Reach</div>
+                            <input type="text" class="luxury-input !py-1 mt-1 text-xs" value="${escapeHtml(q.social || "")}" onchange="updateQuarter(${idx}, 'social', this.value)">
+                        </div>
+                        <div class="border-t border-[#E5D9C8] pt-2 grid grid-cols-2 gap-2">
+                            <div>
+                                <label class="text-[10px] uppercase text-[#6B5348] font-bold block">Shop ($)</label>
+                                <input type="number" class="luxury-input !py-1 mt-1" value="${q.shop}" onchange="updateQuarter(${idx}, 'shop', this.value)">
+                            </div>
+                            <div>
+                                <label class="text-[10px] uppercase text-[#6B5348] font-bold block">Wigs ($)</label>
+                                <input type="number" class="luxury-input !py-1 mt-1" value="${q.wigs}" onchange="updateQuarter(${idx}, 'wigs', this.value)">
+                            </div>
+                        </div>
+                        <div class="border-t border-[#E5D9C8] pt-2">
+                            <div class="text-[10px] uppercase tracking-wider text-[#6B5348] font-bold">One Focus Deliverable</div>
+                            <input type="text" class="luxury-input !py-1 mt-1 text-xs" value="${escapeHtml(q.focus || q.notes || "")}" onchange="updateQuarter(${idx}, 'focus', this.value)">
+                        </div>
+                    </div>
+                `;
+            }).join("");
+
+            // Major Goals (Pedestal Cards)
+            document.getElementById("major-goals-list").innerHTML = state.majorGoals.map((g, i) => `
+                <div class="p-5 rounded-2xl bg-[#FBF8F3] border border-[#C5A059]/50 space-y-2.5">
+                    <div class="flex items-start gap-3">
+                        <input type="checkbox" ${g.done ? "checked" : ""} onchange="toggleMajorGoal(${i})" class="w-4 h-4 mt-1.5 accent-[#9A7734]">
+                        <div class="flex-1 min-w-0 space-y-1.5">
+                            <input type="text" class="w-full bg-transparent serif text-xl font-semibold text-[#3B2820] outline-none ${g.done ? "line-through opacity-60" : ""}" value="${escapeHtml(g.title)}" onchange="editMajorGoal(${i}, 'title', this.value)">
+                            <input type="text" class="w-full bg-transparent text-xs text-[#6B5348] outline-none" value="${escapeHtml(g.why || "")}" placeholder="Why it matters..." onchange="editMajorGoal(${i}, 'why', this.value)">
+                        </div>
+                        <button class="text-xs text-[#6B5348] underline shrink-0" onclick="removeMajorGoal(${i})">Delete</button>
+                    </div>
+                    <div class="flex items-center justify-between pt-2 border-t border-[#E5D9C8] text-xs">
+                        <span class="text-[#9A7734] font-semibold">Status / Target</span>
+                        <input type="text" class="luxury-input !w-36 !py-1 text-xs text-right" value="${escapeHtml(g.progress || "")}" onchange="editMajorGoal(${i}, 'progress', this.value)">
+                    </div>
+                </div>
+            `).join("");
+
+            // Minor Goals Filter Chips & Check-Rail
+            const chips = ["All", "Content", "Brand", "Personal", "Admin", "Done"];
+            document.getElementById("minor-filter-chips").innerHTML = chips.map(c => `
+                <button class="pillar-tab !py-1 !px-3 !text-xs ${minorFilter === c ? "active" : ""}" onclick="setMinorFilter('${c}')">${c}</button>
+            `).join("");
+
+            const filteredMinors = state.minorGoals
+                .map((g, idx) => ({ ...g, idx }))
+                .filter(g => minorFilter === "All" ? true : minorFilter === "Done" ? g.done : g.lane === minorFilter);
+
+            document.getElementById("minor-goals-list").innerHTML = filteredMinors.map(g => `
+                <div class="flex items-center gap-2.5 p-3 rounded-xl bg-[#FBF8F3] border border-[#E5D9C8]">
+                    <input type="checkbox" ${g.done ? "checked" : ""} onchange="toggleMinorGoal(${g.idx})" class="w-4 h-4 accent-[#9A7734]">
+                    <input type="text" class="flex-1 bg-transparent text-sm outline-none ${g.done ? "line-through text-[#6B5348]" : ""}" value="${escapeHtml(g.text)}" onchange="editMinorGoal(${g.idx}, this.value)">
+                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#EFE7DC] text-[#9A7734]">${escapeHtml(g.lane)}</span>
+                    <button class="text-[11px] text-[#6B5348] underline" onclick="removeMinorGoal(${g.idx})">×</button>
+                </div>
+            `).join("") || `<div class="text-xs text-[#6B5348] p-3">No items in this filter yet.</div>`;
+
+            // Proof of Execution
+            document.getElementById("next-milestone-input").value = state.nextMilestone || "";
+            document.getElementById("wins-log").innerHTML = state.wins.map((w, i) => `
+                <div class="flex items-center justify-between p-2.5 rounded-xl bg-[#FBF8F3] border border-[#E5D9C8] text-xs">
+                    <div><strong class="text-[#9A7734]">${escapeHtml(w.date)}:</strong> ${escapeHtml(w.text)}</div>
+                    <button class="text-[#6B5348] underline" onclick="removeWin(${i})">Remove</button>
+                </div>
+            `).join("");
+        }
+
+        function updateQuarter(idx, field, val) {
+            state.quarters[idx][field] = (field === "shop" || field === "wigs") ? (Number(val) || 0) : val;
+            saveState();
+            renderGoals();
+            showToast("Quarter updated.");
+        }
+
+        function toggleMajorGoal(i) { state.majorGoals[i].done = !state.majorGoals[i].done; saveState(); renderGoals(); }
+        function editMajorGoal(i, field, val) { state.majorGoals[i][field] = val; saveState(); showToast("Major goal saved."); }
+        function removeMajorGoal(i) { state.majorGoals.splice(i, 1); saveState(); renderGoals(); }
+        function addMajorGoal() {
+            const titleEl = document.getElementById("new-major-title");
+            const whyEl = document.getElementById("new-major-why");
+            if (!titleEl.value.trim()) return;
+            state.majorGoals.push({ id: Date.now(), title: titleEl.value.trim(), why: whyEl.value.trim(), progress: "Active", done: false });
+            titleEl.value = ""; whyEl.value = "";
+            saveState(); renderGoals(); showToast("Major goal added.");
+        }
+
+        function setMinorFilter(f) { minorFilter = f; renderGoals(); }
+        function toggleMinorGoal(i) { state.minorGoals[i].done = !state.minorGoals[i].done; saveState(); renderGoals(); }
+        function editMinorGoal(i, val) { state.minorGoals[i].text = val; saveState(); }
+        function removeMinorGoal(i) { state.minorGoals.splice(i, 1); saveState(); renderGoals(); }
+        function addMinorGoal() {
+            const textEl = document.getElementById("new-minor-text");
+            const lane = document.getElementById("new-minor-lane").value;
+            if (!textEl.value.trim()) return;
+            state.minorGoals.push({ id: Date.now(), text: textEl.value.trim(), lane, done: false });
+            textEl.value = "";
+            saveState(); renderGoals(); showToast("Minor goal added.");
+        }
+
+        function saveNextMilestone(val) { state.nextMilestone = val; saveState(); showToast("Milestone updated."); }
+        function addWin() {
+            const input = document.getElementById("win-input");
+            if (!input.value.trim()) return;
+            state.wins.unshift({ date: new Date().toLocaleDateString("en-US", { month: "short", day: "numeric" }), text: input.value.trim() });
+            input.value = "";
+            saveState(); renderGoals(); showToast("Win logged.");
+        }
+        function removeWin(i) { state.wins.splice(i, 1); saveState(); renderGoals(); }
+
+        /* Routines (Day-Type + Window + Blocks + Gratitudes) */
+        function setDayType(mode) {
+            currentDayType = mode;
+            document.getElementById("day-mode-school").classList.toggle("active", mode === "school");
+            document.getElementById("day-mode-nonschool").classList.toggle("active", mode === "nonschool");
+            renderRoutine();
+        }
+
+        function setRoutineWindow(win) {
+            currentRoutineWindow = win;
+            document.querySelectorAll("[data-win]").forEach(b => b.classList.toggle("active", b.dataset.win === win));
+            renderRoutine();
+        }
+
+        function toggleCreateRoutine() {
+            document.getElementById("create-routine-drawer").classList.toggle("hidden");
+        }
+
+        function createRoutineBlock() {
+            const day = document.getElementById("cr-daytype").value;
+            const win = document.getElementById("cr-window").value;
+            const block = document.getElementById("cr-block").value.trim() || "Custom";
+            const action = document.getElementById("cr-step").value.trim();
+            if (!action) return;
+            state.routines[day][win].push({ id: Date.now(), time: "Anytime", block, action, done: false });
+            document.getElementById("cr-block").value = "";
+            document.getElementById("cr-step").value = "";
+            document.getElementById("create-routine-drawer").classList.add("hidden");
+            saveState(); renderRoutine(); renderOverview(); showToast("Routine block created.");
+        }
+
+        function renderRoutine() {
+            const container = document.getElementById("routine-cards-container");
+            const wins = currentRoutineWindow === "all" ? ["morning", "evening", "night"] : [currentRoutineWindow];
+            container.innerHTML = wins.map(win => {
+                const steps = state.routines[currentDayType][win] || [];
+                const done = steps.filter(s => s.done).length;
+                const pct = steps.length ? Math.round((done / steps.length) * 100) : 0;
+                const label = win.charAt(0).toUpperCase() + win.slice(1);
+                const range = state.routineWindows[currentDayType][win] || "";
+                return `
+                    <div class="routine-block space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex items-center gap-3">
+                                <h3 class="serif text-2xl">${label}</h3>
+                                <input type="text" class="luxury-input !w-44 !py-1 text-xs" value="${escapeHtml(range)}" onchange="updateWindowRange('${win}', this.value)">
+                            </div>
+                            <span class="text-xs font-bold text-[#9A7734]">${done} / ${steps.length}</span>
+                        </div>
+                        <div class="progress-track !h-2"><div class="progress-fill" style="width:${pct}%"></div></div>
+                        <div class="space-y-2 pt-1">
+                            ${steps.map((s, idx) => `
+                                <div class="flex flex-wrap sm:flex-nowrap items-center gap-2.5 p-2.5 rounded-xl bg-[#FBF8F3] border border-[#E5D9C8]">
+                                    <input type="checkbox" ${s.done ? "checked" : ""} onchange="toggleStep('${win}', ${idx})" class="w-4 h-4 accent-[#9A7734]">
+                                    <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-[#EFE7DC] text-[#9A7734] shrink-0">${escapeHtml(s.time)}</span>
+                                    <span class="text-[11px] font-semibold text-[#6B5348] shrink-0">${escapeHtml(s.block)}</span>
+                                    <input type="text" class="flex-1 min-w-[140px] bg-transparent text-sm outline-none ${s.done ? "line-through text-[#6B5348]" : ""}" value="${escapeHtml(s.action)}" onchange="editStep('${win}', ${idx}, this.value)">
+                                    <button class="text-[11px] text-[#6B5348] underline" onclick="deleteStep('${win}', ${idx})">Delete</button>
+                                </div>
+                            `).join("") || `<div class="text-xs text-[#6B5348]">No steps yet for ${label}.</div>`}
+                        </div>
+                    </div>
+                `;
+            }).join("");
+            renderGratitudes();
+        }
+
+        function updateWindowRange(win, val) {
+            state.routineWindows[currentDayType][win] = val;
+            saveState();
+        }
+        function toggleStep(win, idx) {
+            state.routines[currentDayType][win][idx].done = !state.routines[currentDayType][win][idx].done;
+            saveState(); renderRoutine(); renderOverview();
+        }
+        function editStep(win, idx, val) {
+            state.routines[currentDayType][win][idx].action = val;
+            saveState();
+        }
+        function deleteStep(win, idx) {
+            state.routines[currentDayType][win].splice(idx, 1);
+            saveState(); renderRoutine(); renderOverview();
+        }
+        function addQuickStep() {
+            const win = currentRoutineWindow === "all" ? "morning" : currentRoutineWindow;
+            const time = document.getElementById("qs-time").value.trim() || "Anytime";
+            const block = document.getElementById("qs-block").value.trim() || "Routine";
+            const action = document.getElementById("qs-action").value.trim();
+            if (!action) return;
+            state.routines[currentDayType][win].push({ id: Date.now(), time, block, action, done: false });
+            document.getElementById("qs-time").value = "";
+            document.getElementById("qs-block").value = "";
+            document.getElementById("qs-action").value = "";
+            saveState(); renderRoutine(); renderOverview(); showToast("Step added.");
+        }
+        function resetCurrentWindow() {
+            const wins = currentRoutineWindow === "all" ? ["morning", "evening", "night"] : [currentRoutineWindow];
+            wins.forEach(w => state.routines[currentDayType][w].forEach(s => { s.done = false; }));
+            saveState(); renderRoutine(); renderOverview(); showToast("Window reset.");
+        }
+
+        /* Workout Hub + Yoga Mon-Sat */
+        function renderWorkout() {
+            const days = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+            document.getElementById("yoga-checklist").innerHTML = days.map(d => `
+                <label class="flex items-center justify-center gap-2 p-3.5 rounded-xl bg-[#FBF8F3] border ${state.yogaDays[d] ? "border-[#C5A059] bg-[#EFE7DC]" : "border-[#E5D9C8]"} cursor-pointer">
+                    <input type="checkbox" ${state.yogaDays[d] ? "checked" : ""} onchange="toggleYogaDay('${d}')" class="w-4 h-4 accent-[#9A7734]">
+                    <span class="text-sm font-semibold">${d}</span>
+                </label>
+            `).join("");
+
+            const el = document.getElementById("workout-logs");
+            el.innerHTML = state.workouts.map((w, i) => `
+                <div class="flex items-center justify-between p-3 rounded-xl bg-[#FBF8F3] border border-[#E5D9C8] text-sm">
+                    <div><strong class="text-[#9A7734]">${escapeHtml(w.date)}:</strong> ${escapeHtml(w.note)}</div>
+                    <button class="text-xs text-[#6B5348] underline cursor-pointer" onclick="removeWorkout(${i})">Remove</button>
+                </div>
+            `).join("");
+        }
+        function toggleYogaDay(d) { state.yogaDays[d] = !state.yogaDays[d]; saveState(); renderWorkout(); }
+        function resetYogaWeek() { Object.keys(state.yogaDays).forEach(k => { state.yogaDays[k] = false; }); saveState(); renderWorkout(); showToast("Yoga week reset."); }
+
+        function addWorkoutLog() {
+            const input = document.getElementById("workout-note-input");
+            const note = input.value.trim();
+            if (!note) return;
+            state.workouts.unshift({ date: new Date().toLocaleDateString("en-US", { month: "short", day: "numeric" }), note });
+            input.value = "";
+            saveState();
+            renderWorkout();
+            showToast("Workout logged.");
+        }
+
+        function removeWorkout(i) {
+            state.workouts.splice(i, 1);
+            saveState();
+            renderWorkout();
+        }
+
+        /* Hobbies & Outings */
+        let pendingHobbyPhoto = "";
+        function previewHobbyFileName(e) {
+            const file = e.target.files?.[0];
+            if (!file) return;
+            document.getElementById("hobby-file-label").textContent = file.name.slice(0, 12);
+            const reader = new FileReader();
+            reader.onload = () => { pendingHobbyPhoto = reader.result; };
+            reader.readAsDataURL(file);
+        }
+        function cycleHobbyPrompt() {
+            state.hobbyPromptIdx = (state.hobbyPromptIdx + 1) % HOBBY_PROMPTS.length;
+            saveState();
+            document.getElementById("hobby-prompt-text").textContent = "“" + HOBBY_PROMPTS[state.hobbyPromptIdx] + "”";
+        }
+        function renderHobbies() {
+            const cats = ["All", "Journaling", "Working Out", "Reading Aloud", "Candles & Bead Jewelry", "Hair & Makeup", "Places & Outings"];
+            document.getElementById("hobby-pills").innerHTML = cats.map(c => `
+                <button class="pillar-tab !py-1 !px-3 !text-xs ${activeHobbyFilter === c ? "active" : ""}" onclick="activeHobbyFilter='${c}'; renderHobbies();">${c}</button>
+            `).join("");
+            document.getElementById("hobby-prompt-text").textContent = "“" + HOBBY_PROMPTS[state.hobbyPromptIdx % HOBBY_PROMPTS.length] + "”";
+
+            const filtered = state.hobbyEntries
+                .map((item, idx) => ({ ...item, idx }))
+                .filter(item => activeHobbyFilter === "All" || item.category === activeHobbyFilter);
+
+            document.getElementById("hobbies-list").innerHTML = filtered.map(h => `
+                <div class="p-4 rounded-2xl bg-[#FBF8F3] border border-[#E5D9C8] space-y-2">
+                    <div class="flex items-center justify-between">
+                        <span class="text-[10px] uppercase tracking-wider font-bold text-[#9A7734]">${escapeHtml(h.category)} · ${escapeHtml(h.date)}</span>
+                        <button class="text-xs text-[#6B5348] underline" onclick="removeHobbyEntry(${h.idx})">Delete</button>
+                    </div>
+                    <h4 class="serif text-xl">${escapeHtml(h.title)}</h4>
+                    <p class="text-sm text-[#3B2820]">${escapeHtml(h.note)}</p>
+                    ${h.photoDataUrl ? `<img src="${h.photoDataUrl}" alt="${escapeHtml(h.title)}" class="w-full h-44 object-cover rounded-xl border border-[#C5A059]/40 mt-2">` : ""}
+                </div>
+            `).join("") || `<div class="text-xs text-[#6B5348] p-3">No entries in this category yet.</div>`;
+        }
+        function addHobbyEntry() {
+            const category = document.getElementById("hobby-category").value;
+            const title = document.getElementById("hobby-title").value.trim() || category;
+            const note = document.getElementById("hobby-note").value.trim();
+            if (!note && !pendingHobbyPhoto) return;
+            state.hobbyEntries.unshift({
+                id: Date.now(),
+                category,
+                title,
+                note,
+                date: new Date().toLocaleDateString("en-US", { month: "short", day: "numeric" }),
+                photoDataUrl: pendingHobbyPhoto
+            });
+            pendingHobbyPhoto = "";
+            document.getElementById("hobby-title").value = "";
+            document.getElementById("hobby-note").value = "";
+            document.getElementById("hobby-file-label").textContent = "Add Photo";
+            document.getElementById("hobby-photo-input").value = "";
+            saveState(); renderHobbies(); showToast("Entry saved.");
+        }
+        function removeHobbyEntry(i) { state.hobbyEntries.splice(i, 1); saveState(); renderHobbies(); }
+
+        /* Blueprint Pillar Tabs & Canva Slide Gallery */
+        function switchPillar(p) {
+            activePillar = p;
+            document.querySelectorAll("[data-pillar]").forEach(b => b.classList.toggle("active", b.dataset.pillar === p));
+            renderPillar();
+        }
+        function renderPillar() {
+            const d = PILLARS_DATA[activePillar];
+            const el = document.getElementById("pillar-content");
+            if (!el || !d) return;
+            el.innerHTML = `
+                <div class="space-y-3">
+                    <h4 class="serif text-2xl">${escapeHtml(d.title)}</h4>
+                    <div class="pull-quote">“${escapeHtml(d.quote)}”</div>
+                    <ul class="list-disc pl-5 text-sm text-[#3B2820] space-y-1.5 pt-1">
+                        ${d.points.map(pt => `<li>${escapeHtml(pt)}</li>`).join("")}
+                    </ul>
+                </div>
+            `;
+        }
+        function uploadBlueprintSlide(e) {
+            const file = e.target.files?.[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = () => {
+                state.blueprintSlides = [{ name: file.name, dataUrl: reader.result }, ...state.blueprintSlides].slice(0, 4);
+                saveState(); renderBlueprintSlides(); showToast("Slide added.");
+            };
+            reader.readAsDataURL(file);
+        }
+        function removeBlueprintSlide(i) {
+            state.blueprintSlides.splice(i, 1);
+            saveState(); renderBlueprintSlides();
+        }
+        function renderBlueprintSlides() {
+            const grid = document.getElementById("blueprint-slides-grid");
+            if (!grid) return;
+            if (!state.blueprintSlides.length) {
+                grid.innerHTML = `<div class="col-span-full p-6 rounded-2xl border border-dashed border-[#C5A059]/60 bg-[#FBF8F3] text-center text-xs text-[#6B5348]">Upload up to 4 favorite Canva slides to showcase your custom design work right inside your Blueprint.</div>`;
+                return;
+            }
+            grid.innerHTML = state.blueprintSlides.map((s, i) => `
+                <div class="rounded-2xl overflow-hidden border border-[#C5A059]/60 shadow-md bg-white flex flex-col">
+                    <img src="${s.dataUrl}" alt="${escapeHtml(s.name)}" class="w-full h-44 object-cover">
+                    <div class="px-3 py-2 flex items-center justify-between text-[11px]">
+                        <span class="truncate text-[#3B2820] font-semibold">${escapeHtml(s.name)}</span>
+                        <button class="text-[#9A7734] underline shrink-0" onclick="removeBlueprintSlide(${i})">Remove</button>
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        /* Quick Vault (Clickable Links + File Uploads) */
+        let pendingVaultFile = null;
+        function safeLink(raw) {
+            const val = String(raw || "").trim();
+            if (!val) return "";
+            if (/^https?:\/\//i.test(val)) return val;
+            if (/^[a-z0-9.-]+\.[a-z]{2,}/i.test(val)) return "https://" + val;
+            return "";
+        }
+        function previewVaultFileName(e) {
+            const file = e.target.files?.[0];
+            if (!file) return;
+            document.getElementById("vault-file-label").textContent = file.name.slice(0, 12);
+            const reader = new FileReader();
+            reader.onload = () => { pendingVaultFile = { name: file.name, dataUrl: reader.result }; };
+            reader.readAsDataURL(file);
+        }
+        function renderVault() {
+            const list = document.getElementById("vault-list");
+            list.innerHTML = state.vault.map((v, i) => {
+                const href = safeLink(v.url || v.note);
+                return `
+                    <div class="p-3.5 rounded-xl bg-[#FBF8F3] border border-[#E5D9C8] flex items-start justify-between gap-3">
+                        <div class="min-w-0 space-y-1">
+                            <div class="font-semibold text-sm">${escapeHtml(v.title)}</div>
+                            ${v.note ? `<div class="text-xs text-[#6B5348] break-all">${escapeHtml(v.note)}</div>` : ""}
+                            <div class="flex flex-wrap gap-3 pt-1">
+                                ${href ? `<a href="${href}" target="_blank" rel="noopener" class="text-xs font-bold text-[#9A7734] underline">Open Link →</a>` : ""}
+                                ${v.fileDataUrl ? `<a href="${v.fileDataUrl}" download="${escapeHtml(v.fileName || "vault-file")}" class="text-xs font-bold text-[#3B2820] underline">Download ${escapeHtml(v.fileName || "File")}</a>` : ""}
+                            </div>
+                        </div>
+                        <button class="text-xs text-[#6B5348] underline cursor-pointer shrink-0" onclick="removeVault(${i})">Remove</button>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        function addVaultItem() {
+            const titleEl = document.getElementById("vault-title");
+            const urlEl = document.getElementById("vault-url");
+            const title = titleEl.value.trim();
+            const rawInput = urlEl.value.trim();
+            if (!title && !rawInput && !pendingVaultFile) return;
+            const link = safeLink(rawInput);
+            state.vault.unshift({
+                title: title || (pendingVaultFile ? pendingVaultFile.name : "Saved Link"),
+                note: link ? "" : rawInput,
+                url: link,
+                fileDataUrl: pendingVaultFile ? pendingVaultFile.dataUrl : "",
+                fileName: pendingVaultFile ? pendingVaultFile.name : ""
+            });
+            pendingVaultFile = null;
+            titleEl.value = "";
+            urlEl.value = "";
+            document.getElementById("vault-file-label").textContent = "Upload File";
+            document.getElementById("vault-file-input").value = "";
+            saveState();
+            renderVault();
+            renderOverview();
+            showToast("Saved to Quick Vault.");
+        }
+
+        function removeVault(i) {
+            state.vault.splice(i, 1);
+            saveState();
+            renderVault();
+            renderOverview();
+            showToast("Removed from Quick Vault.");
+        }
+
+        /* Calendar & Date Helpers */
+        const MONTH_NAMES = {
+            january: 1, jan: 1, february: 2, feb: 2, march: 3, mar: 3,
+            april: 4, apr: 4, may: 5, june: 6, jun: 6, july: 7, jul: 7,
+            august: 8, aug: 8, september: 9, sep: 9, sept: 9,
+            october: 10, oct: 10, november: 11, nov: 11, december: 12, dec: 12
+        };
+
+        function parseMonthDay(input) {
+            const raw = String(input || "").trim();
+            if (!raw) return { month: 1, day: 1, valid: false, label: raw };
+
+            let month = 0;
+            let day = 0;
+
+            const isoMatch = raw.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
+            if (isoMatch) {
+                month = Number(isoMatch[2]);
+                day = Number(isoMatch[3]);
+            } else {
+                const slashMatch = raw.match(/^(\d{1,2})\/(\d{1,2})$/);
+                if (slashMatch) {
+                    month = Number(slashMatch[1]);
+                    day = Number(slashMatch[2]);
+                } else {
+                    const nameMatch = raw.toLowerCase().match(/^([a-z]+)\s+(\d{1,2})$/);
+                    if (nameMatch) {
+                        month = MONTH_NAMES[nameMatch[1]] || 0;
+                        day = Number(nameMatch[2]);
+                    }
+                }
+            }
+
+            if (!month || month < 1 || month > 12 || !day || day < 1 || day > 31) {
+                return { month: month || 1, day: day || 1, valid: false, label: raw };
+            }
+
+            // Check calendar validity using a leap-safe reference year (2028) so Feb 29 isn't falsely flagged
+            const check = new Date(2028, month - 1, day);
+            const valid = check.getFullYear() === 2028 && check.getMonth() === month - 1 && check.getDate() === day;
+            return { month, day, valid, label: raw };
+        }
+
+        function daysUntilNext(month, day) {
+            if (!month || !day || month < 1 || month > 12 || day < 1 || day > 31) return 9999;
+            const now = new Date();
+            const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+            let next = new Date(now.getFullYear(), month - 1, day);
+            if (next < today) {
+                next = new Date(now.getFullYear() + 1, month - 1, day);
+            }
+            return Math.round((next - today) / 86400000);
+        }
+
+        function addCalendarEvent() {
+            const titleEl = document.getElementById("event-title");
+            const dateEl = document.getElementById("event-date");
+            const title = titleEl.value.trim();
+            const parsed = parseMonthDay(dateEl.value);
+            if (!title || !dateEl.value.trim()) return;
+
+            state.events.push({
+                id: Date.now(),
+                title,
+                dateLabel: parsed.label,
+                month: parsed.month,
+                day: parsed.day,
+                valid: parsed.valid
+            });
+            titleEl.value = "";
+            dateEl.value = "";
+            saveState();
+            renderCalendar();
+            renderOverview();
+            showToast(parsed.valid ? "Date added." : "Added with invalid-date flag.");
+        }
+
+        function editCalendarEvent(idx, field, val) {
+            const ev = state.events[idx];
+            if (!ev) return;
+            if (field === "title") {
+                ev.title = val;
+            } else if (field === "dateLabel") {
+                const parsed = parseMonthDay(val);
+                ev.dateLabel = parsed.label;
+                ev.month = parsed.month;
+                ev.day = parsed.day;
+                ev.valid = parsed.valid;
+            }
+            saveState();
+            renderCalendar();
+            renderOverview();
+        }
+
+        function removeCalendarEvent(idx) {
+            state.events.splice(idx, 1);
+            saveState();
+            renderCalendar();
+            renderOverview();
+        }
+
+        function renderCalendar() {
+            const list = document.getElementById("calendar-events-list");
+            if (!list) return;
+            list.innerHTML = state.events.map((e, i) => {
+                const days = e.valid ? daysUntilNext(e.month, e.day) : null;
+                return `
+                    <div class="p-4 rounded-2xl bg-[#FBF8F3] border ${e.valid ? "border-[#E5D9C8]" : "border-red-400 bg-red-50/60"} space-y-2.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full ${e.valid ? "bg-[#EFE7DC] text-[#9A7734]" : "bg-red-100 text-red-800"}">
+                                ${e.valid ? (days === 0 ? "Today" : `In ${days} days`) : "Invalid Date Flag"}
+                            </span>
+                            <button class="text-xs text-[#6B5348] underline cursor-pointer" onclick="removeCalendarEvent(${i})">Delete</button>
+                        </div>
+                        <input type="text" class="luxury-input !bg-white font-semibold" value="${escapeHtml(e.title)}" onchange="editCalendarEvent(${i}, 'title', this.value)">
+                        <input type="text" class="luxury-input !bg-white text-xs" value="${escapeHtml(e.dateLabel)}" onchange="editCalendarEvent(${i}, 'dateLabel', this.value)">
+                    </div>
+                `;
+            }).join("");
+        }
+
+        /* Portfolio 16-Page Reader */
+        function setPortfolioMode(mode) {
+            portfolioMode = mode;
+            document.getElementById("folio-mode-single").className = mode === "single" ? "btn-espresso !py-1.5 !px-3.5 !text-xs" : "btn-outline !py-1.5 !px-3.5 !text-xs";
+            document.getElementById("folio-mode-all").className = mode === "all" ? "btn-espresso !py-1.5 !px-3.5 !text-xs" : "btn-outline !py-1.5 !px-3.5 !text-xs";
+            renderPortfolio();
+        }
+
+        function renderPortfolio() {
+            const pills = document.getElementById("folio-page-pills");
+            const viewer = document.getElementById("folio-viewer");
+            if (!pills || !viewer) return;
+
+            pills.innerHTML = PORTFOLIO_PAGES.map(p => `
+                <button class="pillar-tab !py-1 !px-2.5 !text-xs shrink-0 ${portfolioMode === "single" && activePortfolioPage === p.page ? "active" : ""}" onclick="activePortfolioPage=${p.page}; setPortfolioMode('single');">
+                    P.${p.page}
+                </button>
+            `).join("");
+
+            const pagesToShow = portfolioMode === "all"
+                ? PORTFOLIO_PAGES
+                : PORTFOLIO_PAGES.filter(p => p.page === activePortfolioPage);
+
+            viewer.innerHTML = pagesToShow.map(p => `
+                <article class="folio-page-card space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <div class="text-[11px] uppercase tracking-[0.2em] text-[#9A7734] font-bold">Page ${p.page} of 16 · ${escapeHtml(p.tag)}</div>
+                            <h3 class="serif text-2xl sm:text-3xl">${escapeHtml(p.title)}</h3>
+                        </div>
+                        ${portfolioMode === "single" ? `
+                            <div class="flex gap-2">
+                                <button class="btn-outline" ${p.page <= 1 ? "disabled" : ""} onclick="activePortfolioPage=${Math.max(1, p.page - 1)}; renderPortfolio();">Prev</button>
+                                <button class="btn-outline" ${p.page >= PORTFOLIO_PAGES.length ? "disabled" : ""} onclick="activePortfolioPage=${Math.min(PORTFOLIO_PAGES.length, p.page + 1)}; renderPortfolio();">Next</button>
+                            </div>
+                        ` : ""}
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+                        <div class="folio-art-frame md:col-span-4">
+                            <div class="text-[10px] uppercase tracking-[0.22em] text-[#E8D5AE]">Diviné Edition</div>
+                            <div class="serif text-3xl text-[#FBF8F3]">0${p.page < 10 ? p.page : ""}${p.page >= 10 ? p.page : ""}</div>
+                            <div class="text-xs text-[#E5D9C8]/80">${escapeHtml(p.tag)}</div>
+                        </div>
+                        <div class="md:col-span-8 text-sm sm:text-base text-[#3B2820] leading-relaxed">
+                            ${escapeHtml(p.body)}
+                        </div>
+                    </div>
+                </article>
+            `).join("");
+        }
+
+        function updateFollowers(val) {
+            const num = Math.max(0, Number(val) || 0);
+            state.followers = num;
+            saveState();
+            renderOverview();
+            renderGoals();
+            showToast("Followers updated.");
+        }
+
+        function exportBackup() {
+            try {
+                const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement("a");
+                a.href = url;
+                a.download = "divine-2027-hub-backup.json";
+                a.click();
+                URL.revokeObjectURL(url);
+                showToast("Backup downloaded.");
+            } catch (e) {
+                showToast("Backup failed.");
+            }
+        }
+
+        function openEmily() {
+            const keyInput = document.getElementById("gemini-key-input");
+            if (keyInput) keyInput.value = localStorage.getItem(GEMINI_KEY_STORAGE) || "";
+            document.getElementById("emily-backdrop").classList.add("open");
+            renderEmily();
+        }
+
+        function closeEmily() {
+            document.getElementById("emily-backdrop").classList.remove("open");
+        }
+        function toggleEmilySettings() {
+            const el = document.getElementById("emily-settings");
+            if (el) el.classList.toggle("hidden");
+        }
+        function saveGeminiKey(val) {
+            const clean = String(val || "").trim();
+            if (clean) {
+                localStorage.setItem(GEMINI_KEY_STORAGE, clean);
+                showToast("Gemini API key saved locally.");
+            } else {
+                localStorage.removeItem(GEMINI_KEY_STORAGE);
+                showToast("Gemini API key cleared.");
+            }
+        }
+        function askEmilyPrompt(promptText) {
+            const input = document.getElementById("emily-input");
+            input.value = promptText;
+            sendEmilyMessage();
+        }
+        function renderEmily() {
+            const box = document.getElementById("emily-messages");
+            box.innerHTML = state.emilyHistory.map(m => `
+                <div class="p-3 rounded-2xl whitespace-pre-line ${m.role === "user" ? "bg-[#3B2820] text-[#FBF8F3] ml-8" : "bg-[#EFE7DC] text-[#3B2820] mr-8 border border-[#C5A059]/30"}">
+                    ${escapeHtml(m.text)}
+                </div>
+            `).join("");
+            box.scrollTop = box.scrollHeight;
+        }
+
+        function buildLocalEmilyReply(text) {
+            const q = text.toLowerCase();
+            const validEvents = state.events.filter(e => e.valid).map(e => ({ ...e, days: daysUntilNext(e.month, e.day) })).sort((a, b) => a.days - b.days);
+            const invalidEvents = state.events.filter(e => !e.valid);
+
+            if (q.includes("birthday") || q.includes("date") || q.includes("calendar") || q.includes("father")) {
+                const top3 = validEvents.slice(0, 3).map(e => `${e.title} (${e.dateLabel}, in ${e.days}d)`).join("; ");
+                const warn = invalidEvents.length ? ` Also check ${invalidEvents.map(e => `${e.title} on ${e.dateLabel}`).join(", ")}—it isn't a real calendar date.` : "";
+                return `Coming up next: ${top3}.${warn}`;
+            }
+            if (q.includes("goal") || q.includes("money") || q.includes("quarter") || q.includes("tiktok") || q.includes("wig")) {
+                return `You're at ${state.followers.toLocaleString()} / 20,000 TikTok followers. Each quarter baseline is $100 Shop + $1,000 Wig influencing ($1,100), building toward $3,000 Shop and $12,000 Wigs by year-end.`;
+            }
+            if (q.includes("workout") || q.includes("gym") || q.includes("wind-down") || q.includes("routine") || q.includes("level")) {
+                const done = state.habits.filter(h => h.done).length;
+                return `You have ${done}/${state.habits.length} habits checked off today. Keep Mico classes focused, protect your 9:00 PM wind-down (skin cream, chocolate tea, journal, Bible, prayer), and anchor your Sunday morning gym session.`;
+            }
+            if (q.includes("portfolio") || q.includes("page") || q.includes("story") || q.includes("mico")) {
+                return `Your 16-page blueprint is in the Blueprint tab—from Page 4 (My Story at Mico & Morant Bay) to Page 16 (2019 Nissan Juke, house #1122, and Montauk). Want me to summarize a specific page?`;
+            }
+            return `I hear you on "${text}". For full conversational AI replies, add your Gemini API key under "API Key" above—meanwhile, keep your standards high, stay grounded in your 9:00 PM routine, and take the next small step.`;
+        }
+
+        async function callGeminiForEmily(userText) {
+            const apiKey = (localStorage.getItem(GEMINI_KEY_STORAGE) || "").trim();
+            if (!apiKey) return buildLocalEmilyReply(userText);
+
+            const systemPrompt = [
+                "You are Emily, Divinia Martena Williams's warm, poised, intelligent luxury concierge for her 2027 Rebranding Hub (Diviné).",
+                "Context: 23-year-old mom of one, English Language & Literature student at The Mico University College (Kingston/St. Thomas, Jamaica).",
+                "Quarterly baseline: $100 USD TikTok Shop + $1,000 USD Wig influencing per quarter, scaling toward $3,000 Shop and $12,000 Wigs.",
+                "Current followers: " + state.followers + " / 20,000.",
+                "Calendar dates: " + state.events.map(e => `${e.title}: ${e.dateLabel}${e.valid ? "" : " [INVALID DATE]"}`).join(" | "),
+                "Be concise, encouraging, and directly answer what she asks without repeating canned lines."
+            ].join("\n");
+
+            const historyContents = state.emilyHistory.slice(-8).map(m => ({
+                role: m.role === "user" ? "user" : "model",
+                parts: [{ text: m.text }]
+            }));
+
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${encodeURIComponent(apiKey)}`;
+            const payload = {
+                systemInstruction: { parts: [{ text: systemPrompt }] },
+                contents: historyContents
+            };
+
+            const delays = [1000, 2000, 4000];
+            for (let attempt = 0; attempt <= delays.length; attempt++) {
+                try {
+                    const res = await fetch(url, {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify(payload)
+                    });
+                    if (res.status === 429 && attempt < delays.length) {
+                        await new Promise(r => setTimeout(r, delays[attempt]));
+                        continue;
+                    }
+                    if (!res.ok) throw new Error("Gemini HTTP " + res.status);
+                    const data = await res.json();
+                    const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
+                    if (reply) return reply;
+                    throw new Error("Empty reply");
+                } catch (err) {
+                    if (attempt === delays.length) {
+                        return buildLocalEmilyReply(userText) + " (Offline/key fallback used.)";
+                    }
+                }
+            }
+            return buildLocalEmilyReply(userText);
+        }
+
+        async function sendEmilyMessage() {
+            if (emilyBusy) return;
+            const input = document.getElementById("emily-input");
+            const btn = document.getElementById("emily-send-btn");
+            const text = input.value.trim();
+            if (!text) return;
+
+            emilyBusy = true;
+            btn.disabled = true;
+            state.emilyHistory.push({ role: "user", text });
+            input.value = "";
+            saveState();
+            renderEmily();
+
+            const reply = await callGeminiForEmily(text);
+            state.emilyHistory.push({ role: "emily", text: reply });
+            saveState();
+            renderEmily();
+
+            emilyBusy = false;
+            btn.disabled = false;
+        }
+
+        /* Quick Jump & Scroll Hairline */
+        const QUICK_DESTINATIONS = [
+            { label: "Sanctuary & Overview", tab: "overview", meta: "Affirmations, KPIs & reminders" },
+            { label: "Official Blueprint", tab: "blueprint", meta: "Diviné identity, voice & spaces" },
+            { label: "2027 Quarterly Goals", tab: "goals", meta: "$100 Shop + $1,000 Wigs → $3k/$12k" },
+            { label: "Daily Habits & 9 PM Routine", tab: "routine", meta: "Checklist & evening wind-down" },
+            { label: "Workout Hub", tab: "workout", meta: "Weekly split & gym session log" },
+            { label: "Calendar & Key Dates", tab: "calendar", meta: "Birthdays, school dates & Nov 31 flag" },
+            { label: "Quick Vault", tab: "vault", meta: "WhatsApp links & vendor notes" }
+        ];
+
+        function openQuickJump() {
+            const backdrop = document.getElementById("quick-jump-backdrop");
+            backdrop.classList.remove("hidden");
+            backdrop.classList.add("flex");
+            const input = document.getElementById("quick-jump-input");
+            input.value = "";
+            renderQuickJump();
+            setTimeout(() => input.focus(), 40);
+        }
+
+        function closeQuickJump() {
+            const backdrop = document.getElementById("quick-jump-backdrop");
+            backdrop.classList.add("hidden");
+            backdrop.classList.remove("flex");
+        }
+
+        function renderQuickJump() {
+            const q = (document.getElementById("quick-jump-input").value || "").trim().toLowerCase();
+            const eventMatches = state.events
+                .filter(e => !q || e.title.toLowerCase().includes(q) || e.dateLabel.toLowerCase().includes(q))
+                .slice(0, 4)
+                .map(e => ({ label: `${e.title} (${e.dateLabel})`, tab: "calendar", meta: e.valid ? "Calendar Date" : "Invalid Date Flag" }));
+
+            const tabMatches = QUICK_DESTINATIONS.filter(d =>
+                !q || d.label.toLowerCase().includes(q) || d.meta.toLowerCase().includes(q)
+            );
+
+            const combined = [...tabMatches, ...eventMatches];
+            document.getElementById("quick-jump-results").innerHTML = combined.length
+                ? combined.map(item => `
+                    <button class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-[#EFE7DC] flex items-center justify-between gap-2 cursor-pointer" onclick="switchTab('${item.tab}'); closeQuickJump();">
+                        <span class="text-sm font-semibold text-[#3B2820]">${escapeHtml(item.label)}</span>
+                        <span class="text-[11px] text-[#9A7734] shrink-0">${escapeHtml(item.meta)}</span>
+                    </button>
+                `).join("")
+                : `<div class="px-3 py-4 text-xs text-[#6B5348] text-center">No matching sections or dates.</div>`;
+        }
+
+        window.addEventListener("scroll", () => {
+            const doc = document.documentElement;
+            const scrollable = doc.scrollHeight - doc.clientHeight;
+            const pct = scrollable > 0 ? Math.min(100, Math.round((doc.scrollTop / scrollable) * 100)) : 0;
+            const line = document.getElementById("scroll-hairline");
+            if (line) line.style.width = pct + "%";
+        }, { passive: true });
+
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape") {
+                closeQuickJump();
+                closeEmily();
+            } else if (e.key === "/" && !["INPUT", "TEXTAREA"].includes(document.activeElement.tagName)) {
+                e.preventDefault();
+                openQuickJump();
+            }
+        });
+
+        // Initial Render
+        renderOverview();
+        renderPillar();
+        renderBlueprintSlides();
+        renderPortfolio();
+        renderGoals();
+        renderRoutine();
+        renderWorkout();
+        renderHobbies();
+        renderCalendar();
+        renderVault();
+    </script>
+</body>
+</html>
