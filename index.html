@@ -9,6 +9,48 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script>
+  const SUPABASE_URL = 'https://swolxrvaaienwatbzweo.supabase.co';
+  const SUPABASE_ANON_KEY = 'sb_publishable_1dSabUYdRWlxc4MRhp9UvA_XKOKWrnZ';
+  const HUB_ID = 'divine-2027';
+
+  window.divineSupabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+  window.loadDivineHub = async function () {
+    try {
+      const { data, error } = await window.divineSupabase
+        .from('hub_state')
+        .select('data')
+        .eq('id', HUB_ID)
+        .single();
+      if (error) throw error;
+      const state = data?.data || {};
+      localStorage.setItem('divineHubCache', JSON.stringify(state));
+      return state;
+    } catch (e) {
+      return JSON.parse(localStorage.getItem('divineHubCache') || '{}');
+    }
+  };
+
+  window.saveDivineHub = async function (stateObj) {
+    localStorage.setItem('divineHubCache', JSON.stringify(stateObj));
+    const { error } = await window.divineSupabase
+      .from('hub_state')
+      .upsert({ id: HUB_ID, data: stateObj, updated_at: new Date().toISOString() });
+    if (error) console.error('Save error:', error.message);
+  };
+
+  window.uploadDivinePhoto = async function (file) {
+    const ext = file.name.split('.').pop();
+    const path = `logs/${Date.now()}-${Math.random().toString(36).slice(2)}.${ext}`;
+    const { error } = await window.divineSupabase.storage
+      .from('hobby-photos')
+      .upload(path, file, { cacheControl: '3600', upsert: false });
+    if (error) throw error;
+    return window.divineSupabase.storage.from('hobby-photos').getPublicUrl(path).data.publicUrl;
+  };
+    </script>
     <style>
         :root {
             --bg-cream: #FBF8F3;
